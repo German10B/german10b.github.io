@@ -1,8 +1,518 @@
+/* ==========================================================================
+   style.css — Web personal de [Tu nombre]
+   Orden: 1) variables  2) base  3) fondo decorativo  4) cabecera y menú
+          5) portada  6) secciones  7) tarjetas  8) contacto  9) pie
+   Todo el color sale de las variables de :root. Si quieres cambiar el tema,
+   toca esas líneas y se actualiza la página entera.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) VARIABLES (design tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Colores base */
+  --bg:      #08080c;   /* negro con un punto de azul, no negro puro */
+  --panel:   #101018;   /* fondo de tarjetas y bloques */
+  --line:    #23232f;   /* bordes: visibles pero sin llamar la atención */
+  --text:    #ececf4;
+  --muted:   #9b9bb2;   /* texto secundario (contraste ~7:1 sobre el fondo) */
+
+  /* Acentos */
+  --blue:    #5b7cfa;
+  --purple:  #a855f7;
+  --grad:    linear-gradient(120deg, var(--blue), var(--purple));
+
+  /* Medidas */
+  --wrap:    1080px;    /* ancho máximo del contenido */
+  --radius:  16px;
+  --mono:    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --sans:    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2) BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--bg);
+  scroll-behavior: smooth;              /* los enlaces del menú se deslizan */
+}
+
 body {
-  font-family: sans-serif;
-  background: #111;
-  color: #eee;
-  max-width: 700px;
-  margin: 3rem auto;
-  padding: 0 1rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.025em;             /* títulos apretados = más elegante */
+  font-weight: 600;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection {
+  background: rgba(168, 85, 247, 0.35);
+  color: #fff;
+}
+
+/* Foco visible solo con teclado (Tab), no al hacer clic */
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Enlace de salto: oculto hasta que recibe el foco */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.skip-link:focus { top: 1rem; }
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3) FONDO DECORATIVO
+   Dos resplandores (azul arriba-izquierda, morado arriba-derecha) y una
+   rejilla finísima que se desvanece. position: fixed = no se mueve al hacer
+   scroll. z-index: -1 lo manda detrás del contenido.
+   -------------------------------------------------------------------------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;                 /* nunca bloquea clics */
+  background:
+    radial-gradient(55rem 38rem at 12% -12%, rgba(91, 124, 250, 0.20), transparent 62%),
+    radial-gradient(48rem 34rem at 88% -6%,  rgba(168, 85, 247, 0.18), transparent 62%),
+    radial-gradient(46rem 30rem at 50% 115%, rgba(91, 124, 250, 0.10), transparent 65%);
+}
+
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right,  rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 68px 68px;
+  /* La rejilla solo se ve arriba y se funde hacia abajo */
+  -webkit-mask-image: radial-gradient(75% 55% at 50% 0%, #000 15%, transparent 78%);
+          mask-image: radial-gradient(75% 55% at 50% 0%, #000 15%, transparent 78%);
+}
+
+/* --------------------------------------------------------------------------
+   4) CABECERA Y MENÚ
+   position: sticky + backdrop-filter = barra translúcida que se queda arriba.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 8, 12, 0.75);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav {
+  width: min(100% - 2.5rem, var(--wrap));
+  margin-inline: auto;
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.nav__mark {
+  color: var(--purple);
+  font-size: 0.8rem;
+  transform: rotate(0deg);
+  transition: transform 0.5s ease;
+}
+.nav__brand:hover .nav__mark { transform: rotate(180deg); }
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.nav__list a {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.nav__list a:hover { color: var(--text); }
+
+/* Subrayado degradado que crece desde la izquierda al pasar el ratón */
+.nav__list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav__list a:hover::after { transform: scaleX(1); }
+
+/* --------------------------------------------------------------------------
+   5) PORTADA
+   clamp() = tamaño fluido: mínimo, proporcional a la pantalla, máximo.
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: clamp(4rem, 13vh, 8rem) clamp(3rem, 8vh, 5rem);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__title {
+  margin-block: 1rem 1.25rem;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  letter-spacing: -0.04em;
+}
+
+/* Texto con degradado: el color va al fondo y se recorta con la forma del
+   texto. Sin color transparente no se vería el degradado. */
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 56ch;                      /* líneas cortas = más legibles */
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+              border-color 0.25s ease, filter 0.25s ease;
+}
+
+.btn--primary {
+  background: var(--grad);
+  color: #0a0a14;
+  font-weight: 600;
+  box-shadow: 0 12px 32px -14px rgba(123, 98, 250, 0.9);
+}
+.btn--primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.btn--ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+.btn--ghost:hover {
+  border-color: #3a3a52;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Entrada suave de la portada al cargar */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero .wrap > * {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.hero .wrap > *:nth-child(1) { animation-delay: 0.05s; }
+.hero .wrap > *:nth-child(2) { animation-delay: 0.12s; }
+.hero .wrap > *:nth-child(3) { animation-delay: 0.20s; }
+.hero .wrap > *:nth-child(4) { animation-delay: 0.28s; }
+
+/* --------------------------------------------------------------------------
+   6) SECCIONES
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+  scroll-margin-top: 80px;              /* el menú fijo no tapa el título */
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.section__head {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.section__head h2,
+.contact h2 {
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+}
+
+/* --- Sobre mí: texto a la izquierda, ficha de datos a la derecha --- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+  align-items: start;
+}
+
+.about__text { display: grid; gap: 1rem; }
+.about__text p { color: var(--muted); }
+
+/* Ficha de datos: bordes de 1px que se comparten usando gap sobre el fondo
+   del borde. Truco clásico de tablas sin <table>. */
+.facts {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;                     /* recorta las esquinas interiores */
+}
+
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  background: var(--panel);
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   7) TARJETAS (panel de navegación)
+   auto-fit + minmax = la rejilla decide sola cuántas columnas caben.
+   -------------------------------------------------------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.5rem 1.4rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Línea degradada en el borde superior, oculta hasta el hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 1px;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #33334a;
+  box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
+}
+.card:hover::before { opacity: 1; }
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: linear-gradient(140deg, rgba(91, 124, 250, 0.18), rgba(168, 85, 247, 0.18));
+  color: #c9d3ff;
+}
+.card__icon svg { width: 20px; height: 20px; }
+
+.card__title { font-size: 1.05rem; }
+
+.card__text {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Etiqueta de estado. margin-top: auto la pega al fondo de la tarjeta,
+   así todas quedan alineadas aunque el texto tenga distinta altura. */
+.card__meta {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c9b6ff;
+}
+
+.card__meta::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   8) CONTACTO
+   -------------------------------------------------------------------------- */
+.contact {
+  padding: clamp(1.6rem, 4.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(120% 130% at 0% 0%,    rgba(91, 124, 250, 0.16), transparent 55%),
+    radial-gradient(120% 130% at 100% 100%, rgba(168, 85, 247, 0.16), transparent 55%),
+    var(--panel);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   9) PIE
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-block: 1.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   10) RESPONSIVE
+   Una sola columna por debajo de 820px: en móvil el texto respira mejor.
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .about { grid-template-columns: 1fr; }
+  .facts dd { text-align: left; }
+}
+
+@media (max-width: 420px) {
+  .nav { justify-content: center; }
+  .nav__list { gap: 0.25rem 1rem; font-size: 0.85rem; }
+}
+
+/* --------------------------------------------------------------------------
+   11) ACCESIBILIDAD: quien tenga activado "reducir movimiento" no ve
+   animaciones. Es una preferencia del sistema, no una ocurrencia.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
