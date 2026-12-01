@@ -452,13 +452,18 @@ a.card { text-decoration: none; }
   box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
 }
 
-/* Miniatura: banda 2:1 con el logo centrado y aire a los lados, ya
-   preparada a esa proporción exacta en img/asir (el fondo va incluido
-   en la propia imagen). object-fit: contain garantiza que el logo
-   nunca se recorte, aunque la imagen no encaje al píxel. */
+/* Miniatura: banda 2:1 con el logo centrado, ya preparada a esa
+   proporción exacta en img/asir (el fondo va incluido en la propia
+   imagen). object-fit: contain garantiza que el logo nunca se recorte.
+
+   IMPORTANTE: height: auto anula el height="400" que llevan las
+   etiquetas <img> del HTML. Sin él, el navegador reserva 400px de
+   alto para la imagen aunque el CSS la estreche, y la miniatura
+   queda flotando en medio de un hueco oscuro. */
 .work__media { background: var(--bg); }
 .work__media img {
   width: 100%;
+  height: auto;
   aspect-ratio: 2 / 1;
   object-fit: contain;
 }
