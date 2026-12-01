@@ -1,7 +1,8 @@
 /* ==========================================================================
    style.css — Web personal de [Tu nombre]
    Orden: 1) variables  2) base  3) fondo decorativo  4) cabecera y menú
-          5) portada  6) secciones  7) tarjetas  8) contacto  9) pie
+          5) portada  6) secciones  7) tarjetas  8) páginas en construcción
+          9) contacto  10) pie  11) responsive  12) accesibilidad
    Todo el color sale de las variables de :root. Si quieres cambiar el tema,
    toca esas líneas y se actualiza la página entera.
    ========================================================================== */
@@ -189,6 +190,11 @@ img, svg { display: block; max-width: 100%; }
 }
 .nav__list a:hover { color: var(--text); }
 
+/* Página actual (el enlace lleva aria-current="page" en su HTML):
+   texto claro y subrayado fijo, para saber dónde estás en todo momento. */
+.nav__list a[aria-current="page"] { color: var(--text); }
+.nav__list a[aria-current="page"]::after { transform: scaleX(1); }
+
 /* Subrayado degradado que crece desde la izquierda al pasar el ratón */
 .nav__list a::after {
   content: "";
@@ -300,7 +306,8 @@ img, svg { display: block; max-width: 100%; }
    -------------------------------------------------------------------------- */
 .section {
   padding-block: clamp(3rem, 8vw, 5.5rem);
-  scroll-margin-top: 80px;              /* el menú fijo no tapa el título */
+  scroll-margin-top: 96px;              /* el menú fijo no tapa el título
+                                            (en móvil ocupa dos filas) */
   border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
@@ -313,53 +320,6 @@ img, svg { display: block; max-width: 100%; }
 .section__head h2,
 .contact h2 {
   font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-}
-
-/* --- Sobre mí: texto a la izquierda, ficha de datos a la derecha --- */
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 2.5rem 3.5rem;
-  align-items: start;
-}
-
-.about__text { display: grid; gap: 1rem; }
-.about__text p { color: var(--muted); }
-
-/* Ficha de datos: bordes de 1px que se comparten usando gap sobre el fondo
-   del borde. Truco clásico de tablas sin <table>. */
-.facts {
-  display: grid;
-  gap: 1px;
-  margin: 0;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;                     /* recorta las esquinas interiores */
-}
-
-.facts > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  justify-content: space-between;
-  padding: 0.85rem 1.1rem;
-  background: var(--panel);
-}
-
-.facts dt {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  align-self: center;
-}
-
-.facts dd {
-  margin: 0;
-  font-size: 0.92rem;
-  text-align: right;
 }
 
 /* --------------------------------------------------------------------------
@@ -395,6 +355,10 @@ img, svg { display: block; max-width: 100%; }
   opacity: 0;
   transition: opacity 0.35s ease;
 }
+
+/* Las tarjetas ahora son enlaces <a class="card">: se quita el subrayado
+   que traerían por defecto. */
+a.card { text-decoration: none; }
 
 .card:hover {
   transform: translateY(-4px);
@@ -449,7 +413,67 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   8) CONTACTO
+   8) PÁGINAS EN CONSTRUCCIÓN
+   Plantilla que usan todas las secciones (Proyectos, Arduino, ASIR,
+   Documentación, Blog, Contacto) hasta que tengan contenido real.
+   -------------------------------------------------------------------------- */
+.build {
+  padding-block: clamp(4.5rem, 15vh, 8rem) clamp(4rem, 11vh, 6.5rem);
+}
+
+.build .wrap {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+.build__title {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  letter-spacing: -0.03em;
+}
+
+/* Etiqueta "En construcción" con un punto que late: la sección está
+   viva, solo que aún sin contenido. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 999px;
+  background: rgba(168, 85, 247, 0.08);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9b6ff;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+/* El punto late suavemente */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18); }
+  50%      { box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.05); }
+}
+
+.build__note {
+  max-width: 56ch;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.build .btn { margin-top: 0.4rem; }
+
+/* --------------------------------------------------------------------------
+   9) CONTACTO
    -------------------------------------------------------------------------- */
 .contact {
   padding: clamp(1.6rem, 4.5vw, 3rem);
@@ -471,7 +495,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   9) PIE
+   10) PIE
    -------------------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -488,21 +512,21 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
-   10) RESPONSIVE
-   Una sola columna por debajo de 820px: en móvil el texto respira mejor.
+   11) RESPONSIVE
+   El menú tiene ahora 7 enlaces. Por debajo de 760px no caben en una
+   fila: se centran en dos líneas y la barra crece lo que necesite.
    -------------------------------------------------------------------------- */
-@media (max-width: 820px) {
-  .about { grid-template-columns: 1fr; }
-  .facts dd { text-align: left; }
-}
-
-@media (max-width: 420px) {
-  .nav { justify-content: center; }
-  .nav__list { gap: 0.25rem 1rem; font-size: 0.85rem; }
+@media (max-width: 760px) {
+  .nav { justify-content: center; gap: 0.4rem; }
+  .nav__list {
+    justify-content: center;
+    gap: 0.15rem 1.1rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   11) ACCESIBILIDAD: quien tenga activado "reducir movimiento" no ve
+   12) ACCESIBILIDAD: quien tenga activado "reducir movimiento" no ve
    animaciones. Es una preferencia del sistema, no una ocurrencia.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

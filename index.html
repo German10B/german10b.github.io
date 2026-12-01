@@ -6,7 +6,7 @@
   <title>[Tu nombre] — Estudiante de ASIR</title>
 
   <!-- Lo que sale en Google y al compartir el enlace. Rellena el contenido. -->
-  <meta name="description" content="Web personal de [Tu nombre]: proyectos, apuntes de ASIR, documentación y homelab.">
+  <meta name="description" content="Web personal de [Tu nombre]: proyectos, Arduino, trabajos de ASIR, documentación y blog.">
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -20,17 +20,23 @@
   <!-- Enlace de accesibilidad: aparece al pulsar Tab. Permite saltar el menú. -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  <!-- Menú común a TODAS las páginas del sitio. En la página donde estás,
+       su enlace lleva aria-current="page": sirve para saber dónde estás
+       y el CSS lo resalta. Copiar este bloque entero en cada página nueva. -->
   <header class="site-header">
     <nav class="nav" aria-label="Navegación principal">
-      <a class="nav__brand" href="#inicio">
+      <a class="nav__brand" href="index.html">
         <span class="nav__mark" aria-hidden="true">◆</span>
         <span>[Nombre]</span>
       </a>
       <ul class="nav__list">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#secciones">Secciones</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="arduino.html">Arduino</a></li>
+        <li><a href="asir.html">ASIR</a></li>
+        <li><a href="documentacion.html">Documentación</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
   </header>
@@ -38,6 +44,9 @@
   <main id="contenido">
 
     <!-- ============ PORTADA ============ -->
+    <!-- La descripción personal vive aquí arriba: no hay sección "Sobre mí"
+         aparte. El párrafo .lead es tu presentación; rellénalo con dos o
+         tres frases sobre lo que haces y lo que se verá en la web. -->
     <section class="hero" id="inicio">
       <div class="wrap">
         <p class="eyebrow">Estudiante de ASIR · [Ciudad]</p>
@@ -46,119 +55,69 @@
           <span class="grad">[Tu nombre]</span>
         </h1>
         <p class="lead">
-          [Una o dos frases que resuman qué haces y qué te interesa.
-          Aquí va lo primero que leerá quien entre.]
+          [Descripción en dos o tres frases: qué estudias, en qué estás
+          trabajando ahora y qué te gusta hacer. Es lo primero que leerá
+          quien entre en la web.]
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#secciones">Explorar la web</a>
-          <a class="btn btn--ghost" href="#contacto">Contacto</a>
+          <a class="btn btn--ghost" href="contacto.html">Contacto</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ SOBRE MÍ ============ -->
-    <section class="section" id="sobre-mi">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow">Sobre mí</p>
-          <h2>Quién está detrás de esto</h2>
-        </header>
-
-        <div class="about">
-          <div class="about__text">
-            <p>
-              [Párrafo de presentación: qué estudias, por qué elegiste ASIR y
-              qué te gustaría hacer cuando termines. Dos o tres frases bastan.]
-            </p>
-            <p>
-              [Segundo párrafo: qué haces en tu tiempo libre, qué estás
-              aprendiendo ahora y qué tipo de cosas vas a publicar aquí.]
-            </p>
-          </div>
-
-          <!-- Lista de datos rápidos. Cambia la etiqueta <dt> y el valor <dd>. -->
-          <dl class="facts">
-            <div>
-              <dt>Rol</dt>
-              <dd>[Estudiante de ASIR]</dd>
-            </div>
-            <div>
-              <dt>Estudios</dt>
-              <dd>[Ciclo Superior de ASIR]</dd>
-            </div>
-            <div>
-              <dt>Intereses</dt>
-              <dd>[Linux, redes, self-hosting]</dd>
-            </div>
-            <div>
-              <dt>Ubicación</dt>
-              <dd>[Ciudad, país]</dd>
-            </div>
-            <div>
-              <dt>Ahora mismo</dt>
-              <dd>[Aprendiendo X]</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PANEL DE NAVEGACIÓN ============ -->
+    <!-- ============ QUÉ HAY EN LA WEB ============ -->
     <section class="section" id="secciones">
       <div class="wrap">
         <header class="section__head">
           <p class="eyebrow">Contenido</p>
           <h2>Qué vas a encontrar aquí</h2>
           <p class="lead">
-            Secciones previstas. Todavía no tienen contenido: irán apareciendo
-            poco a poco.
+            Las secciones de la web. Por ahora solo el inicio está listo;
+            el resto se irá llenando poco a poco.
           </p>
         </header>
 
-        <!--
-          Cada tarjeta es un <article>. Cuando la sección exista de verdad:
-            1) cambia <article class="card"> por <a class="card" href="proyectos.html">
-            2) borra <span class="card__meta">Próximamente</span>
-            3) cierra con </a> en lugar de </article>
-        -->
+        <!-- Cada tarjeta es un enlace a su página. Las páginas de destino
+             avisan de que están en construcción hasta que tengan contenido. -->
         <div class="cards">
 
-          <article class="card">
+          <a class="card" href="proyectos.html">
             <span class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h7A1.5 1.5 0 0 1 19 10v7.5A1.5 1.5 0 0 1 17.5 19h-13A1.5 1.5 0 0 1 3 17.5z"/>
               </svg>
             </span>
             <h3 class="card__title">Proyectos</h3>
-            <p class="card__text">Lo que construyo por mi cuenta: scripts, automatizaciones y experimentos.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
+            <p class="card__text">Lo que construyo por mi cuenta: scripts, automatizaciones y el servidor de casa (homelab).</p>
+            <span class="card__meta">En construcción</span>
+          </a>
 
-          <article class="card">
+          <a class="card" href="arduino.html">
             <span class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="7" y="7" width="10" height="10" rx="2"/>
                 <path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>
               </svg>
             </span>
-            <h3 class="card__title">Arduino Lab</h3>
+            <h3 class="card__title">Arduino</h3>
             <p class="card__text">Prácticas de electrónica, sensores y sketches comentados paso a paso.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
+            <span class="card__meta">En construcción</span>
+          </a>
 
-          <article class="card">
+          <a class="card" href="asir.html">
             <span class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
                 <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/>
               </svg>
             </span>
-            <h3 class="card__title">Apuntes de clase</h3>
-            <p class="card__text">Resúmenes y ejercicios de los módulos: redes, sistemas, bases de datos.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
+            <h3 class="card__title">ASIR</h3>
+            <p class="card__text">Trabajos y prácticas del ciclo: redes, sistemas y lo que haga en clase.</p>
+            <span class="card__meta">En construcción</span>
+          </a>
 
-          <article class="card">
+          <a class="card" href="documentacion.html">
             <span class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
@@ -166,54 +125,40 @@
               </svg>
             </span>
             <h3 class="card__title">Documentación</h3>
-            <p class="card__text">Guías que escribo para no olvidar: contenedores, VPN, herramientas.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
+            <p class="card__text">Apuntes de clase y guías que escribo para no olvidar cómo hice las cosas.</p>
+            <span class="card__meta">En construcción</span>
+          </a>
 
-          <article class="card">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="6" rx="2"/>
-                <rect x="3" y="14" width="18" height="6" rx="2"/>
-                <path d="M7 7h.01M7 17h.01"/>
-              </svg>
-            </span>
-            <h3 class="card__title">Homelab</h3>
-            <p class="card__text">Raspberry Pi, servicios autoalojados y cómo los tengo montados.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
-
-          <article class="card">
+          <a class="card" href="blog.html">
             <span class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 17l4-1 9-9a2.1 2.1 0 0 0-3-3l-9 9z"/>
                 <path d="M13.5 5.5l3 3M4 21h16"/>
               </svg>
             </span>
-            <h3 class="card__title">Blog / Notas</h3>
-            <p class="card__text">Cosas que aprendo y quiero dejar por escrito antes de olvidarlas.</p>
-            <span class="card__meta">Próximamente</span>
-          </article>
+            <h3 class="card__title">Blog</h3>
+            <p class="card__text">Lo que escribo y publico en LinkedIn, recopilado aquí como blog personal.</p>
+            <span class="card__meta">En construcción</span>
+          </a>
 
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACTO ============ -->
-    <section class="section" id="contacto">
+    <!-- ============ CONTACTO (recordatorio) ============ -->
+    <!-- Los métodos de contacto reales viven en contacto.html; aquí solo
+         queda un panel que enlaza hacia allí. -->
+    <section class="section">
       <div class="wrap">
         <div class="contact">
           <p class="eyebrow">Contacto</p>
           <h2>¿Hablamos?</h2>
           <p class="lead">
-            [Di para qué quieres que te escriban: dudas, prácticas, colaborar
-            en algo o simplemente saludar.]
+            [Una frase invitando a escribirte: dudas, colaborar en algo
+            o simplemente saludar.]
           </p>
           <div class="contact__links">
-            <!-- Sustituye el href="#" por tu correo real: mailto:tu@correo.com -->
-            <a class="btn btn--primary" href="#">[tu@correo.com]</a>
-            <a class="btn btn--ghost" href="https://github.com/German10B">GitHub</a>
-            <a class="btn btn--ghost" href="#">[LinkedIn]</a>
+            <a class="btn btn--primary" href="contacto.html">Ver métodos de contacto</a>
           </div>
         </div>
       </div>
