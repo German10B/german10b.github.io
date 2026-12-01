@@ -345,17 +345,6 @@ img, svg { display: block; max-width: 100%; }
               border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Línea degradada en el borde superior, oculta hasta el hover */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1px auto;
-  height: 1px;
-  background: var(--grad);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
 /* Las tarjetas ahora son enlaces <a class="card">: se quita el subrayado
    que traerían por defecto. */
 a.card { text-decoration: none; }
@@ -365,7 +354,6 @@ a.card { text-decoration: none; }
   border-color: #33334a;
   box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
 }
-.card:hover::before { opacity: 1; }
 
 .card__icon {
   display: grid;
