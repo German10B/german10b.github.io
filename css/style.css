@@ -2,7 +2,7 @@
    style.css — Web personal de German10B
    Orden: 1) variables  2) base  3) fondo decorativo  4) cabecera y menú
           5) portada  6) secciones  7) tarjetas  8) páginas de sección
-          (cabecera + carrusel de cromos)  9) páginas en construcción
+          (cabecera + lista de trabajos)  9) páginas en construcción
           10) contacto  11) pie  12) responsive  13) accesibilidad
    Todo el color sale de las variables de :root. Si quieres cambiar el tema,
    toca esas líneas y se actualiza la página entera.
@@ -406,7 +406,7 @@ a.card { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   8) PÁGINAS DE SECCIÓN: cabecera propia + carrusel de cromos
+   8) PÁGINAS DE SECCIÓN: cabecera propia + lista de trabajos
    -------------------------------------------------------------------------- */
 
 /* Cabecera de las páginas con contenido (ASIR y las que vengan):
@@ -421,86 +421,52 @@ a.card { text-decoration: none; }
   letter-spacing: -0.03em;
 }
 
-/* --- Carrusel: flechas a los lados, carril deslizable en medio --- */
-.carousel {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-/* El carril solo se desplaza en horizontal y "engancha" cada cromo
-   centrado (scroll-snap). En móvil se desliza con el dedo, nativo. */
-.carousel__track {
-  display: flex;
-  gap: 1.1rem;
-  overflow-x: auto;
-  padding: 0.4rem 0.2rem 0.6rem;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-.carousel__track::-webkit-scrollbar { height: 6px; }
-.carousel__track::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 3px;
-}
-
-/* Botones del carrusel */
-.carousel__btn {
-  flex: 0 0 auto;
+/* --- Lista de trabajos: rejilla tipo lawsofux.com ---
+   auto-fill + minmax = la rejilla decide sola cuántas columnas caben
+   (3 en pantalla grande, 2 o 1 según se estrecha), sin media queries. */
+.works {
   display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--muted);
-  cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
 }
-.carousel__btn:hover {
-  color: var(--text);
-  border-color: #3a3a52;
-  transform: translateY(-1px);
-}
-.carousel__btn:disabled { opacity: 0.25; cursor: default; transform: none; }
-.carousel__btn svg { width: 18px; height: 18px; }
 
-/* --- Cromo: miniatura arriba, cuerpo en medio, enlaces abajo --- */
+/* --- Tarjeta de trabajo (inspirada en lawsofux.com) ---
+   El enlace del título lleva un ::after estirado que cubre toda la
+   tarjeta: al pulsar en cualquier parte se abre la memoria. Los
+   enlaces del pie van por encima (z-index) para seguir siendo
+   clicables por separado. */
 .work {
-  position: relative;                    /* para el enlace estirado del pie */
+  position: relative;
   display: flex;
   flex-direction: column;
-  flex: 0 0 min(78vw, 300px);            /* ancho fijo; en móvil más pequeño */
-  scroll-snap-align: center;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel);
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-              border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1),
+              border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .work:hover {
-  transform: translateY(-4px);
+  transform: scale(1.02);
   border-color: #33334a;
   box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
 }
 
+/* Miniatura: franja superior con recorte desde arriba, para que el
+   título de la portada del PDF quede dentro del recorte. */
 .work__media { background: var(--bg); }
 .work__media img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 595 / 842;              /* proporción DIN A4 de la portada */
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  object-position: top;
 }
 
 .work__body {
   flex: 1;
   display: grid;
-  gap: 0.45rem;
-  padding: 1rem 1.1rem 0.2rem;
+  gap: 0.55rem;
+  padding: 1.15rem 1.25rem 1.25rem;
 }
 
 .work__tag {
@@ -511,49 +477,38 @@ a.card { text-decoration: none; }
   color: var(--lavanda);
 }
 
-.work__title { font-size: 1.02rem; }
-.work__text { font-size: 0.88rem; color: var(--muted); }
+/* Nombre del proyecto: el protagonista de la tarjeta */
+.work__title {
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  letter-spacing: -0.02em;
+}
+.work__title a { color: inherit; text-decoration: none; }
+.work__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 
-/* Pie de enlaces. El ::after estirado del enlace principal cubre todo el
-   cromo: al pulsar en cualquier parte de la tarjeta se abre la memoria. */
-.work__links {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.9rem 1.1rem 1.05rem;
-  border-top: 1px solid var(--line);
+.work__desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-wrap: balance;
 }
 
-.work__main {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--blue);
-  text-decoration: none;
-}
-.work__main::after { content: ""; position: absolute; inset: 0; }
-.work__main:hover { color: var(--blue-soft); }
-
-.work__size {
+/* Pie: metadatos y enlaces secundarios (quedan sobre el ::after) */
+.work__meta {
+  margin-top: auto;
+  padding-top: 0.75rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Enlace secundario (p. ej. la parte de BD de un trabajo): va por encima
-   del enlace estirado para seguir siendo clicable por separado. */
-.work__alt {
+.work__meta a {
   position: relative;
-  z-index: 1;
-  font-size: 0.78rem;
-  color: var(--muted);
+  z-index: 2;
+  color: var(--lavanda);
   text-decoration: none;
 }
-.work__alt:hover { color: var(--text); text-decoration: underline; }
+.work__meta a:hover { color: var(--text); text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
    9) PÁGINAS EN CONSTRUCCIÓN

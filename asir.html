@@ -56,71 +56,50 @@
           <h2>Trabajos intermodulares</h2>
         </header>
 
-        <!-- Carrusel de cromos: las flechas pasan de una tarjeta a otra
-             (y en móvil también se deslizan con el dedo). Cada cromo abre
-             la memoria del trabajo al pulsarlo. -->
-        <div class="carousel">
+        <!-- Lista de trabajos (estilo lawsofux.com): cada tarjeta abre su
+             memoria al pulsar en cualquier punto de ella. -->
+        <div class="works">
 
-          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Ver el trabajo anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6"/>
-            </svg>
-          </button>
+          <!-- Trabajo 1: intermodular del primer trimestre.
+               La descripción es un placeholder: escribe la tuya. -->
+          <article class="work">
+            <div class="work__media">
+              <img src="img/asir/intermodular-t1.jpg" alt="Portada de la memoria del trabajo intermodular del primer trimestre" width="640" height="904" loading="lazy">
+            </div>
+            <div class="work__body">
+              <p class="work__tag">1er trimestre</p>
+              <h3 class="work__title">
+                <a href="asir/pdf/1asir-intermodular-t1.pdf" target="_blank" rel="noopener">XTART: web, red y base de datos</a>
+              </h3>
+              <p class="work__desc">
+                [Descripción personal del trabajo: qué hiciste, la web del
+                centro, la red en Packet Tracer y la base de datos.]
+              </p>
+              <p class="work__meta">Memoria · PDF · 9,4 MB</p>
+            </div>
+          </article>
 
-          <div class="carousel__track" role="list" aria-label="Trabajos de 1º ASIR">
-
-            <!-- Cromo 1: intermodular del primer trimestre.
-                 La descripción es un placeholder: escribe la tuya. -->
-            <article class="work" role="listitem">
-              <div class="work__media">
-                <img src="img/asir/intermodular-t1.jpg" alt="Portada de la memoria del trabajo intermodular del primer trimestre" width="640" height="904" loading="lazy">
-              </div>
-              <div class="work__body">
-                <p class="work__tag">1er trimestre</p>
-                <h3 class="work__title">XTART: web, red y base de datos</h3>
-                <p class="work__text">
-                  [Descripción personal del trabajo: qué hiciste, la web del
-                  centro, la red en Packet Tracer y la base de datos.]
-                </p>
-              </div>
-              <div class="work__links">
-                <a class="work__main" href="asir/pdf/1asir-intermodular-t1.pdf" target="_blank" rel="noopener">
-                  Ver memoria
-                  <span class="work__size">PDF · 9,4 MB</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Cromo 2: Geos Corp, intermodular del segundo trimestre.
-                 Lleva dos memorias: la principal y la parte de base de datos. -->
-            <article class="work" role="listitem">
-              <div class="work__media">
-                <img src="img/asir/intermodular-t2-geos-corp.jpg" alt="Portada de la memoria del trabajo Geos Corp" width="640" height="904" loading="lazy">
-              </div>
-              <div class="work__body">
-                <p class="work__tag">2º trimestre</p>
-                <h3 class="work__title">Geos Corp: redes, sistemas y web</h3>
-                <p class="work__text">
-                  [Descripción personal del trabajo: la empresa ficticia,
-                  qué montasteis y cuál fue tu papel en el grupo.]
-                </p>
-              </div>
-              <div class="work__links">
-                <a class="work__main" href="asir/pdf/1asir-intermodular-t2-geos-corp.pdf" target="_blank" rel="noopener">
-                  Ver memoria
-                  <span class="work__size">PDF · 16,7 MB</span>
-                </a>
-                <a class="work__alt" href="asir/pdf/1asir-intermodular-t2-bd.pdf" target="_blank" rel="noopener">Parte de BD</a>
-              </div>
-            </article>
-
-          </div>
-
-          <button class="carousel__btn carousel__btn--next" type="button" aria-label="Ver el trabajo siguiente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 6l6 6-6 6"/>
-            </svg>
-          </button>
+          <!-- Trabajo 2: Geos Corp, intermodular del segundo trimestre.
+               Lleva dos memorias: la principal y la parte de base de datos. -->
+          <article class="work">
+            <div class="work__media">
+              <img src="img/asir/intermodular-t2-geos-corp.jpg" alt="Portada de la memoria del trabajo Geos Corp" width="640" height="904" loading="lazy">
+            </div>
+            <div class="work__body">
+              <p class="work__tag">2º trimestre</p>
+              <h3 class="work__title">
+                <a href="asir/pdf/1asir-intermodular-t2-geos-corp.pdf" target="_blank" rel="noopener">Geos Corp: redes, sistemas y web</a>
+              </h3>
+              <p class="work__desc">
+                [Descripción personal del trabajo: la empresa ficticia,
+                qué montasteis y cuál fue tu papel en el grupo.]
+              </p>
+              <p class="work__meta">
+                Memoria · PDF · 16,7 MB ·
+                <a href="asir/pdf/1asir-intermodular-t2-bd.pdf" target="_blank" rel="noopener">parte de BD (2,3 MB)</a>
+              </p>
+            </div>
+          </article>
 
         </div>
       </div>
@@ -147,46 +126,6 @@
       <p>© 2026 -- G10B</p>
     </div>
   </footer>
-
-  <script>
-    // Carrusel de cromos: el único JavaScript de toda la web.
-    //   1) Las flechas desplazan el carril exactamente una tarjeta.
-    //   2) Al llegar a un extremo, esa flecha se apaga (disabled).
-    // Se respeta la preferencia del sistema "reducir movimiento".
-    (function () {
-      var suave = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-      document.querySelectorAll(".carousel").forEach(function (carrusel) {
-        var carril = carrusel.querySelector(".carousel__track");
-        var prev = carrusel.querySelector(".carousel__btn--prev");
-        var next = carrusel.querySelector(".carousel__btn--next");
-
-        // Distancia de un paso: ancho de un cromo + su separación.
-        function paso() {
-          var cromo = carril.querySelector(".work");
-          var gap = parseFloat(getComputedStyle(carril).gap) || 0;
-          return cromo.offsetWidth + gap;
-        }
-
-        prev.addEventListener("click", function () {
-          carril.scrollBy({ left: -paso(), behavior: suave.matches ? "auto" : "smooth" });
-        });
-        next.addEventListener("click", function () {
-          carril.scrollBy({ left: paso(), behavior: suave.matches ? "auto" : "smooth" });
-        });
-
-        // Apaga la flecha cuando no queda nada que ver en su dirección.
-        function estado() {
-          var max = carril.scrollWidth - carril.clientWidth;
-          prev.disabled = carril.scrollLeft <= 4;
-          next.disabled = carril.scrollLeft >= max - 4;
-        }
-        carril.addEventListener("scroll", estado, { passive: true });
-        window.addEventListener("resize", estado);
-        estado();
-      });
-    })();
-  </script>
 
 </body>
 </html>
