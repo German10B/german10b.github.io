@@ -327,6 +327,53 @@ img, svg { display: block; max-width: 100%; }
   font-size: clamp(1.55rem, 3.2vw, 2.15rem);
 }
 
+/* --- Sobre mí (Inicio): texto a la izquierda, ficha de datos a la derecha --- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+  align-items: start;
+}
+
+.about__text { display: grid; gap: 1rem; }
+.about__text p { color: var(--muted); }
+
+/* Ficha de datos: bordes de 1px que se comparten usando gap sobre el fondo
+   del borde. Truco clásico de tablas sin <table>. */
+.facts {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;                     /* recorta las esquinas interiores */
+}
+
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  background: var(--panel);
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
 /* --------------------------------------------------------------------------
    7) TARJETAS (panel de navegación)
    auto-fit + minmax = la rejilla decide sola cuántas columnas caben.
@@ -627,6 +674,10 @@ a.card { text-decoration: none; }
     gap: 0.15rem 1.1rem;
     font-size: 0.85rem;
   }
+
+  /* Sobre mí pasa a una columna y la ficha alinea los valores a la izquierda */
+  .about { grid-template-columns: 1fr; }
+  .facts dd { text-align: left; }
 }
 
 /* --------------------------------------------------------------------------
