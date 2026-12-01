@@ -452,14 +452,15 @@ a.card { text-decoration: none; }
   box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
 }
 
-/* Miniatura: banda 2:1 con el logo centrado, ya preparada a esa
-   proporción exacta en img/asir (el fondo del logo va incluido en la
-   propia imagen, así ninguna tarjeta se ve distinta a las demás). */
+/* Miniatura: banda 2:1 con el logo centrado y aire a los lados, ya
+   preparada a esa proporción exacta en img/asir (el fondo va incluido
+   en la propia imagen). object-fit: contain garantiza que el logo
+   nunca se recorte, aunque la imagen no encaje al píxel. */
 .work__media { background: var(--bg); }
 .work__media img {
   width: 100%;
   aspect-ratio: 2 / 1;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .work__body {
