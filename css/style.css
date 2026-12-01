@@ -1,8 +1,9 @@
 /* ==========================================================================
-   style.css — Web personal de [Tu nombre]
+   style.css — Web personal de German10B
    Orden: 1) variables  2) base  3) fondo decorativo  4) cabecera y menú
-          5) portada  6) secciones  7) tarjetas  8) páginas en construcción
-          9) contacto  10) pie  11) responsive  12) accesibilidad
+          5) portada  6) secciones  7) tarjetas  8) páginas de sección
+          (cabecera + carrusel de cromos)  9) páginas en construcción
+          10) contacto  11) pie  12) responsive  13) accesibilidad
    Todo el color sale de las variables de :root. Si quieres cambiar el tema,
    toca esas líneas y se actualiza la página entera.
    ========================================================================== */
@@ -24,6 +25,10 @@
   --blue:    #5b7cfa;
   --purple:  #a855f7;
   --grad:    linear-gradient(120deg, var(--blue), var(--purple));
+
+  /* Derivados */
+  --blue-soft: #8aa1ff;   /* azul claro: hover del enlace de los cromos */
+  --lavanda:   #c9b6ff;   /* morado muy claro: etiquetas y estados */
 
   /* Medidas */
   --wrap:    1080px;    /* ancho máximo del contenido */
@@ -401,9 +406,159 @@ a.card { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   8) PÁGINAS EN CONSTRUCCIÓN
-   Plantilla que usan todas las secciones (Proyectos, Arduino, ASIR,
-   Documentación, Blog, Contacto) hasta que tengan contenido real.
+   8) PÁGINAS DE SECCIÓN: cabecera propia + carrusel de cromos
+   -------------------------------------------------------------------------- */
+
+/* Cabecera de las páginas con contenido (ASIR y las que vengan):
+   como la portada de Inicio, pero más compacta. */
+.page-head {
+  padding-block: clamp(3.5rem, 12vh, 6.5rem) clamp(2rem, 6vh, 3.5rem);
+}
+
+.page-head__title {
+  margin-block: 1rem 1.1rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  letter-spacing: -0.03em;
+}
+
+/* --- Carrusel: flechas a los lados, carril deslizable en medio --- */
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* El carril solo se desplaza en horizontal y "engancha" cada cromo
+   centrado (scroll-snap). En móvil se desliza con el dedo, nativo. */
+.carousel__track {
+  display: flex;
+  gap: 1.1rem;
+  overflow-x: auto;
+  padding: 0.4rem 0.2rem 0.6rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.carousel__track::-webkit-scrollbar { height: 6px; }
+.carousel__track::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+/* Botones del carrusel */
+.carousel__btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.carousel__btn:hover {
+  color: var(--text);
+  border-color: #3a3a52;
+  transform: translateY(-1px);
+}
+.carousel__btn:disabled { opacity: 0.25; cursor: default; transform: none; }
+.carousel__btn svg { width: 18px; height: 18px; }
+
+/* --- Cromo: miniatura arriba, cuerpo en medio, enlaces abajo --- */
+.work {
+  position: relative;                    /* para el enlace estirado del pie */
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 min(78vw, 300px);            /* ancho fijo; en móvil más pequeño */
+  scroll-snap-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.work:hover {
+  transform: translateY(-4px);
+  border-color: #33334a;
+  box-shadow: 0 20px 44px -26px rgba(91, 124, 250, 0.7);
+}
+
+.work__media { background: var(--bg); }
+.work__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 595 / 842;              /* proporción DIN A4 de la portada */
+  object-fit: cover;
+}
+
+.work__body {
+  flex: 1;
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 0.2rem;
+}
+
+.work__tag {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lavanda);
+}
+
+.work__title { font-size: 1.02rem; }
+.work__text { font-size: 0.88rem; color: var(--muted); }
+
+/* Pie de enlaces. El ::after estirado del enlace principal cubre todo el
+   cromo: al pulsar en cualquier parte de la tarjeta se abre la memoria. */
+.work__links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem 1.05rem;
+  border-top: 1px solid var(--line);
+}
+
+.work__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+}
+.work__main::after { content: ""; position: absolute; inset: 0; }
+.work__main:hover { color: var(--blue-soft); }
+
+.work__size {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Enlace secundario (p. ej. la parte de BD de un trabajo): va por encima
+   del enlace estirado para seguir siendo clicable por separado. */
+.work__alt {
+  position: relative;
+  z-index: 1;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.work__alt:hover { color: var(--text); text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   9) PÁGINAS EN CONSTRUCCIÓN
+   Plantilla que usan las secciones (Proyectos, Arduino, Documentación,
+   Blog, Contacto) hasta que tengan contenido real.
    -------------------------------------------------------------------------- */
 .build {
   padding-block: clamp(4.5rem, 15vh, 8rem) clamp(4rem, 11vh, 6.5rem);
@@ -461,7 +616,7 @@ a.card { text-decoration: none; }
 .build .btn { margin-top: 0.4rem; }
 
 /* --------------------------------------------------------------------------
-   9) CONTACTO
+   10) CONTACTO
    -------------------------------------------------------------------------- */
 .contact {
   padding: clamp(1.6rem, 4.5vw, 3rem);
@@ -483,7 +638,7 @@ a.card { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   10) PIE
+   11) PIE
    -------------------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -500,7 +655,7 @@ a.card { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   11) RESPONSIVE
+   12) RESPONSIVE
    El menú tiene ahora 7 enlaces. Por debajo de 760px no caben en una
    fila: se centran en dos líneas y la barra crece lo que necesite.
    -------------------------------------------------------------------------- */
@@ -514,7 +669,7 @@ a.card { text-decoration: none; }
 }
 
 /* --------------------------------------------------------------------------
-   12) ACCESIBILIDAD: quien tenga activado "reducir movimiento" no ve
+   13) ACCESIBILIDAD: quien tenga activado "reducir movimiento" no ve
    animaciones. Es una preferencia del sistema, no una ocurrencia.
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
