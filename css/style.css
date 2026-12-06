@@ -327,12 +327,14 @@ img, svg { display: block; max-width: 100%; }
   font-size: clamp(1.55rem, 3.2vw, 2.15rem);
 }
 
-/* Encabezado de grupo que va justo después de una lista de trabajos
+/* Encabezado de grupo que va entre dos listas de trabajos
    (p. ej. "Trabajos de ciclo" dentro de 1º ASIR). El mismo 1.25rem que
-   el gap de .works: el título queda a la distancia de una fila de
-   tarjetas, sin más aire. */
+   el gap de .works, arriba y abajo: el título queda a la distancia de
+   una fila de tarjetas de sus dos grupos, compacto pero sin
+   apelotonarse. */
 .works + .section__head {
   margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 /* --- Sobre mí (Inicio): texto a la izquierda, ficha de datos a la derecha --- */
