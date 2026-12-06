@@ -336,7 +336,8 @@ img, svg { display: block; max-width: 100%; }
 
 /* En la página ASIR los títulos van pegados a sus propias tarjetas
    (1.25rem, igual que el gap de la rejilla), no flotando sobre ellas. */
-#asir-1-curso .section__head {
+#asir-1-curso .section__head,
+#asir-2-curso .section__head {
   margin-bottom: 1.25rem;
 }
 
