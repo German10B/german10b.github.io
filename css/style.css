@@ -327,6 +327,13 @@ img, svg { display: block; max-width: 100%; }
   font-size: clamp(1.55rem, 3.2vw, 2.15rem);
 }
 
+/* Encabezado de grupo que va justo después de una lista de trabajos
+   (p. ej. "Trabajos de ciclo" dentro de 1º ASIR): margen para que no
+   se pegue a las tarjetas de arriba. */
+.works + .section__head {
+  margin-top: 2.25rem;
+}
+
 /* --- Sobre mí (Inicio): texto a la izquierda, ficha de datos a la derecha --- */
 .about {
   display: grid;
