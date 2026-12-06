@@ -328,12 +328,15 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* Encabezado de grupo que va entre dos listas de trabajos
-   (p. ej. "Trabajos de ciclo" dentro de 1º ASIR). El mismo 1.25rem que
-   el gap de .works, arriba y abajo: el título queda a la distancia de
-   una fila de tarjetas de sus dos grupos, compacto pero sin
-   apelotonarse. */
+   (p. ej. "Trabajos de ciclo" dentro de 1º ASIR): separación generosa
+   respecto al grupo anterior para que no se mezclen. */
 .works + .section__head {
-  margin-top: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+/* En la página ASIR los títulos van pegados a sus propias tarjetas
+   (1.25rem, igual que el gap de la rejilla), no flotando sobre ellas. */
+#asir-1-curso .section__head {
   margin-bottom: 1.25rem;
 }
 
