@@ -577,6 +577,18 @@ a.card { text-decoration: none; }
 }
 .work__meta a:hover { color: var(--text); text-decoration: underline; }
 
+/* Punto pulsante en el pie: marca lo que está en curso
+   (p. ej. una certificación en progreso en Extras). */
+.work__meta .pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-right: 0.5em;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
 /* --------------------------------------------------------------------------
    9) PÁGINAS EN CONSTRUCCIÓN
    Plantilla que usan las secciones (Proyectos, Arduino, Documentación,
