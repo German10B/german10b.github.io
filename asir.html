@@ -225,7 +225,17 @@
                 <a href="asir/pdf/2asir-intermodular-t1-neutron.pdf" target="_blank" rel="noopener">NeuTroN</a>
               </h3>
               <p class="work__desc">
-                [Descripción de NeuTroN: qué monta el proyecto, módulos implicados y tu papel en el grupo.]
+                  Auditoría tecnológica integral de la clínica ficticia
+                  Rehabia: desde el resumen ejecutivo para dirección
+                  hasta el despliegue de los servicios. Rediseñamos la
+                  infraestructura con rack de servidores, SAI y
+                  virtualización ligera sobre Raspberry Pi 4, y
+                  montamos OpenLDAP para la gestión centralizada de
+                  identidades con políticas de seguridad y ahorro
+                  energético, DNS interno autoritativo con BIND9, VPN
+                  de acceso remoto con WireGuard, almacenamiento
+                  compartido con permisos por carpeta y centralización
+                  de logs con Dozzle.
               </p>
               <p class="work__meta">Memoria · PDF · 6,4 MB</p>
             </div>
@@ -243,7 +253,15 @@
                 <a href="asir/pdf/2asir-intermodular-t1-calima.pdf" target="_blank" rel="noopener">Calima Delivery</a>
               </h3>
               <p class="work__desc">
-                [Descripción de Calima Delivery: qué hace la app de gestión de pedidos y qué partes llevasteis.]
+                  Programa de consola en Python que imita la app de una
+                  empresa de reparto de comida: como cliente consultas
+                  la carta, llenas el carrito y confirmas el pedido;
+                  como empresa ves los pedidos, los pasas de un estado
+                  a otro y consultas cómo va el negocio. El código se
+                  divide en cinco ficheros con una responsabilidad cada
+                  uno (menú, cliente, empresa, validaciones y datos) y
+                  los datos viven en memoria mientras el programa está
+                  abierto.
               </p>
               <p class="work__meta">Memoria · PDF · 122 KB</p>
             </div>
@@ -271,7 +289,13 @@
                 <a href="asir/pdf/2asir-redes-laboratorio-vlan.pdf" target="_blank" rel="noopener">Laboratorio VLAN</a>
               </h3>
               <p class="work__desc">
-                [Descripción del laboratorio VLAN: qué montaste y qué se pedía.]
+                  Laboratorio de segmentación con Containerlab: dos
+                  switches como contenedores Docker (puentes Linux con
+                  filtros de VLAN) unidos por un enlace troncal, y
+                  equipos Alpine en las VLAN 10 (Administración) y 20
+                  (Soporte). Comprobamos que la misma VLAN cruza el
+                  troncal y que las distintas quedan aisladas, con
+                  captura de tráfico 802.1Q y una avería controlada.
               </p>
               <p class="work__meta">Memoria · PDF · 1,6 MB</p>
             </div>
@@ -288,7 +312,14 @@
                 <a href="asir/pdf/2asir-seguridad-ssh-3-clientes.pdf" target="_blank" rel="noopener">Configuración de acceso SSH para tres clientes</a>
               </h3>
               <p class="work__desc">
-                [Descripción del trabajo de SSH: autenticación por contraseña y clave pública, administración con sudo, entorno Docker.]
+                  Ampliación del laboratorio red-sad-lab: tres clientes
+                  nuevos para el servidor SSH en contenedores Docker
+                  Ubuntu 24.04, cada uno con su método de acceso
+                  (contraseña, clave pública Ed25519 y clave pública
+                  con sudo). Cada usuario solo conecta desde la IP de
+                  su cliente, el login de root queda desactivado y los
+                  directorios y authorized_keys conservan permisos
+                  restrictivos.
               </p>
               <p class="work__meta">Memoria · PDF · 2,9 MB</p>
             </div>
