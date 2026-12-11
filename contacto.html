@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>G10B — Contacto</title>
-  <meta name="description" content="Métodos de contacto de [Tu nombre].">
+  <meta name="description" content="Métodos de contacto de G10B: correo, LinkedIn y GitHub.">
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -27,30 +27,73 @@
         <li><a href="arduino.html">Arduino</a></li>
         <li><a href="asir.html">ASIR</a></li>
         <li><a href="extras.html">Extras</a></li>
-        <li><a href="blog.html">Blog</a></li>
         <li><a href="contacto.html" aria-current="page">Contacto</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Página en construcción: cuando decidas los métodos de contacto,
-       sustituye este bloque por el contenido real. -->
   <main id="contenido">
-    <section class="build">
+
+    <!-- ============ CABECERA DE LA SECCIÓN ============ -->
+    <div class="page-head">
       <div class="wrap">
-        <p class="badge">En construcción</p>
-        <h1 class="build__title">Contacto</h1>
+        <p class="eyebrow">Contacto</p>
+        <h1 class="page-head__title">Contacto</h1>
         <p class="lead">
-          Aquí irán mis métodos de contacto, para lo que quieras
-          escribirme.
+          Para dudas, propuestas o simplemente saludar: elige el canal
+          que prefieras.
         </p>
-        <p class="build__note">
-          [Añade aquí tus métodos: correo, LinkedIn, GitHub y cualquier
-          otro canal que quieras mostrar.]
-        </p>
-        <a class="btn btn--primary" href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+
+    <!-- ============ CANALES ============ -->
+    <!-- Cada tarjeta es un enlace directo al canal. Los enlaces externos
+         (GitHub y LinkedIn) se abren en pestaña nueva, igual que los PDF
+         de ASIR; el correo es un mailto y no necesita pestaña. -->
+    <section class="section" id="canales">
+      <div class="wrap">
+        <div class="cards">
+
+          <a class="card" href="https://github.com/German10B" target="_blank" rel="noopener">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </span>
+            <h3 class="card__title">GitHub</h3>
+            <p class="card__text">Mi código y mis repositorios públicos.</p>
+            <span class="card__meta">github.com/German10B</span>
+          </a>
+
+          <a class="card" href="https://www.linkedin.com/in/germ%C3%A1ndiezbeltr%C3%A1n/" target="_blank" rel="noopener">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </span>
+            <h3 class="card__title">LinkedIn</h3>
+            <p class="card__text">Donde publico artículos y comparto lo que voy aprendiendo.</p>
+            <span class="card__meta">in/germándiezbeltrán</span>
+          </a>
+
+          <a class="card" href="mailto:grmn10b@proton.me">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <h3 class="card__title">Correo</h3>
+            <p class="card__text">Para escribirme directamente, lo que necesites.</p>
+            <span class="card__meta">grmn10b@proton.me</span>
+          </a>
+
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

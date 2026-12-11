@@ -341,6 +341,15 @@ img, svg { display: block; max-width: 100%; }
   margin-bottom: 1.25rem;
 }
 
+/* Nota a pie de sección, en letra pequeña (p. ej. Certificaciones:
+   los títulos originales se enseñan a petición, no se publican). */
+.section__note {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* --- Sobre mí (Inicio): texto a la izquierda, ficha de datos a la derecha --- */
 .about {
   display: grid;
@@ -588,6 +597,257 @@ a.card { text-decoration: none; }
   margin-right: 0.5em;
   animation: pulse 2.2s ease-in-out infinite;
 }
+/* --- Homelab (Extras): tarjeta ancha con el documento desplegable ---
+   La tarjeta ocupa toda la fila de la rejilla para que un documento
+   largo se lea cómodo. Al pasar el ratón no se escala (transform:
+   none): con tanto texto de por medio, el zoom del hover molesta. */
+.work--wide { grid-column: 1 / -1; }
+.work--wide:hover { transform: none; }
+
+/* Acordeón nativo <details>/<summary>: cero JavaScript. El navegador
+   ya dibuja el triángulo del summary (el indicador estándar de "esto
+   se abre"); aquí solo se viste el texto del control. */
+.work__docs summary {
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lavanda);
+}
+.work__docs summary:hover { color: var(--text); }
+
+/* Documento desplegado: la rejilla con gap marca el ritmo vertical
+   (los <p>, <ul> y <pre> vienen con margin: 0) */
+.docs {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.docs > * { margin: 0; }
+
+/* Jerarquía del documento: h4 = apartados (1., 2.),
+   h5 = subapartados (1.1, 2.1...) y h6 = pasos (1.2.1...) */
+.docs h4 { font-size: 1.2rem; letter-spacing: -0.01em; padding-top: 0.4rem; }
+.docs h5 { font-size: 1.05rem; }
+.docs h6 { font-size: 0.95rem; color: var(--lavanda); }
+
+.docs p,
+.docs li {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.docs ul { display: grid; gap: 0.4rem; padding-left: 1.25rem; }
+.docs a { color: var(--blue); text-underline-offset: 3px; }
+.docs hr { border: none; border-top: 1px solid var(--line); }
+
+/* Bloques de código: fondo --bg, más oscuro que el panel de la tarjeta,
+   para que se distingan; scroll horizontal si la línea no cabe. */
+.docs pre {
+  overflow-x: auto;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 6px);
+  background: var(--bg);
+}
+.docs pre code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Código en línea dentro del texto */
+.docs :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--lavanda);
+  font-size: 0.85em;
+}
+
+/* Tablas de datos dentro de un documento (p. ej. HIGH/LOW en Arduino):
+   cabecera en mono con el lavanda de las etiquetas, celdas con el borde
+   fino del sitio. */
+.docs table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+}
+.docs th,
+.docs td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.docs th {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lavanda);
+  background: var(--bg);
+}
+.docs td { color: var(--text); }
+
+/* Cita dentro del documento */
+.docs blockquote {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+/* Recuadro informativo (callout) de los apuntes */
+.docs .callout {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--purple);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Variante de aviso: el filete pasa a azul para distinguir las
+   advertencias (no conectar el LED sin resistencia, #define sin punto
+   y coma, límites de los arrays...) de los apuntes informativos. */
+.docs .callout--warn { border-left-color: var(--blue); }
+
+/* Imágenes y figuras dentro de un documento: fotos de los montajes,
+   esquemas, etc. Ninguna imagen desborda la tarjeta; las que van dentro
+   de un <figure> se enmarcan y se centran, con pie de foto opcional. */
+.docs img {
+  max-width: 100%;
+  height: auto;
+}
+.docs figure {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+}
+.docs figure img {
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 6px);
+}
+/* Todas las imágenes y vídeos se muestran al mismo tamaño: la celda
+   que ocupa una foto en la galería de dos de la Prueba básica de LED
+   (mitad del ancho menos la mitad del hueco entre columnas). */
+.docs figure:not(.gallery) {
+  width: calc(50% - 0.375rem);
+  margin-inline: auto;
+}
+/* Los vídeos se grabaron en vertical con el móvil: se limitan por
+   ALTURA (no por anchura) para conservar sus proporciones sin
+   ocupar una columna gigante. El tope se puede ajustar aquí. */
+.docs video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 30rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 6px);
+  background: #000;
+}
+.docs figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Arduino: lista de prácticas ---
+   Patrón distinto a las tarjetas de ASIR/Extras a propósito: dentro de
+   un kit, las prácticas forman una lista corrida separada por filetes.
+   Cerrada, cada práctica es UNA fila (número + título + chip); abierta,
+   despliega su contenido con el mismo estilo .docs de los documentos.
+   Así la página sigue siendo escaneable con muchas prácticas. */
+.practices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.practice { border-top: 1px solid var(--line); }
+.practice:last-child { border-bottom: 1px solid var(--line); }
+
+/* La fila de la práctica: el summary es el botón que abre y cierra.
+   Se quita el triángulo por defecto y se dibuja un chevron propio que
+   rota al abrir (cambio de estado, no animación decorativa). */
+.practice summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  padding: 1rem 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.practice summary::-webkit-details-marker { display: none; }
+
+.practice summary::after {
+  content: "›";
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.practice[open] summary::after { transform: rotate(90deg); }
+
+/* Número de práctica y título de la fila */
+.practice__num {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--lavanda);
+}
+
+.practice__title {
+  flex: 1;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+.practice summary:hover .practice__title,
+.practice summary:hover::after { color: var(--blue-soft); }
+
+/* Chip a la derecha: el protagonista del montaje (LED, RGB, botón...) */
+.practice__chip {
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Contenido desplegado: reutiliza .docs (pre, tablas, figuras...) y
+   solo ajusta el aire alrededor. */
+.practice .docs { padding: 0.3rem 0.4rem 1.5rem; }
+
+/* Galería de fotos dentro de un documento: las imágenes de un mismo
+   montaje se reparten en columnas iguales y comparten pie de foto.
+   En pantallas estrechas caen a una columna solas, sin media queries. */
+.docs .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(50% - 0.375rem)), 1fr));
+  gap: 0.75rem;
+  align-items: center;
+}
+.docs .gallery img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 6px);
+}
+.docs .gallery figcaption { grid-column: 1 / -1; }
+
 
 /* --------------------------------------------------------------------------
    9) PÁGINAS EN CONSTRUCCIÓN
@@ -704,6 +964,13 @@ a.card { text-decoration: none; }
   /* Sobre mí pasa a una columna y la ficha alinea los valores a la izquierda */
   .about { grid-template-columns: 1fr; }
   .facts dd { text-align: left; }
+}
+
+/* Móvil: fotos y vídeos pasan a una sola columna a todo el ancho,
+   igual que ya hacían las galerías por debajo de ~500 px. */
+@media (max-width: 560px) {
+  .docs .gallery { grid-template-columns: 1fr; }
+  .docs figure:not(.gallery) { width: 100%; }
 }
 
 /* --------------------------------------------------------------------------

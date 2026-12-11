@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>G10B — Arduino</title>
-  <meta name="description" content="Arduino en la web de [Tu nombre]: prácticas, sensores y sketches comentados.">
+  <meta name="description" content="Arduino en la web de G10B: prácticas, sensores y sketches comentados.">
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -27,35 +27,1778 @@
         <li><a href="arduino.html" aria-current="page">Arduino</a></li>
         <li><a href="asir.html">ASIR</a></li>
         <li><a href="extras.html">Extras</a></li>
-        <li><a href="blog.html">Blog</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Página en construcción: cuando la sección tenga material, sustituye
-       este bloque por el contenido real. -->
   <main id="contenido">
-    <section class="build">
+
+    <!-- ============ CABECERA DE LA SECCIÓN ============ -->
+    <div class="page-head">
       <div class="wrap">
-        <p class="badge">En construcción</p>
-        <h1 class="build__title">Arduino</h1>
+        <p class="eyebrow">Arduino · Prácticas</p>
+        <h1 class="page-head__title">Arduino</h1>
         <p class="lead">
           Prácticas de electrónica, sensores y sketches comentados
           paso a paso.
         </p>
-        <p class="build__note">
-          [Aquí irá el contenido de la sección: prácticas del kit,
-          montajes y el código de cada sketch.]
-        </p>
-        <a class="btn btn--primary" href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+
+    <!-- ============ KIT 01 ============ -->
+    <!-- Cada kit es una sección; dentro, las prácticas forman una lista
+         corrida de acordeones: cerrada, cada práctica ocupa UNA fila
+         (número + título + chip). Patrón distinto al de las tarjetas de
+         ASIR/Extras a propósito: con muchas prácticas la página sigue
+         siendo escaneable. -->
+    <section class="section" id="arduino-kit-01">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Kit 01</p>
+          <h2>Primeras pruebas con LED</h2>
+        </header>
+
+        <ol class="practices">
+          <!-- Práctica 01: parpadeo del LED integrado de la placa. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">01</span>
+                <span class="practice__title">Prueba básica de LED</span>
+                <span class="practice__chip">LED</span>
+              </summary>
+              <div class="docs">
+                <p>Se ha realizado una comprobación inicial de la
+                comunicación entre el ordenador y la placa ELEGOO Mega
+                2560 R3.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Cómo se estructura un sketch: <code>setup()</code>
+                  se ejecuta una vez y <code>loop()</code> se repite.</li>
+                  <li>Configurar un pin como salida con
+                  <code>pinMode()</code>.</li>
+                  <li>Encender y apagar un LED con
+                  <code>digitalWrite()</code> usando los niveles HIGH y
+                  LOW.</li>
+                  <li>Controlar tiempos de espera con
+                  <code>delay()</code>.</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>LED rojo de 5 mm</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Resistencia de 220 Ω</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Cables puente macho-macho</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa de pruebas</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+                <p>Un pin digital se puede utilizar como <strong>entrada</strong>
+                o como <strong>salida</strong>. Si se configura como salida,
+                la placa establece una tensión en el pin para controlar el
+                componente conectado a él.</p>
+                <p>En la Mega 2560, los dos estados habituales son:</p>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Instrucción</th>
+                      <th>Estado lógico</th>
+                      <th>Tensión aproximada en el pin</th>
+                      <th>En la prueba</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>HIGH</code></td>
+                      <td>Alto, lógico 1</td>
+                      <td>5V</td>
+                      <td>El LED se enciende</td>
+                    </tr>
+                    <tr>
+                      <td><code>LOW</code></td>
+                      <td>Bajo, lógico 0</td>
+                      <td>0V</td>
+                      <td>El LED se apaga</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <blockquote>
+                  <p>Estas tensiones se conocen como <strong>valores
+                  nominales</strong>: la tensión real puede variar
+                  dependiendo de la carga y las condiciones eléctricas.</p>
+                </blockquote>
+
+                <div class="callout">
+                  <p>La idea fundamental de Arduino es que no envía una
+                  orden directa de «encender la luz», sino que establece
+                  estados eléctricos en los pines y así controla los
+                  componentes que están conectados.</p>
+                </div>
+
+                <h4>Montaje</h4>
+                <figure class="gallery">
+                  <img src="img/arduino/practica-01-led-1.jpg"
+                       alt="Montaje de la práctica: placa ELEGOO Mega 2560 con un LED rojo y su resistencia sobre la protoboard, cableado al pin 13 y a GND.">
+                  <img src="img/arduino/practica-01-led-2.jpg"
+                       alt="El mismo montaje de la práctica visto desde otro ángulo.">
+                  <figcaption>Montaje real de la práctica: el LED con su
+                  resistencia limitadora, cable verde al pin 13 y negro a
+                  GND.</figcaption>
+                </figure>
+
+                <h4>Código</h4>
+                <pre><code>// Prueba inicial de la ELEGOO Mega 2560 R3
+
+void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(2000);
+
+  digitalWrite(13, LOW);
+  delay(2000);
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+
+                <h5>Funciones principales</h5>
+                <ul>
+                  <li><code>setup()</code> — se ejecuta una vez, al iniciar el programa.</li>
+                  <li><code>loop()</code> — se repite mientras la placa esté encendida.</li>
+                </ul>
+
+                <h5>Dentro de setup()</h5>
+                <ul>
+                  <li><code>pinMode(13, OUTPUT);</code> — configura el pin nº 13 como salida.</li>
+                </ul>
+
+                <h5>Dentro de loop()</h5>
+                <ul>
+                  <li><code>digitalWrite(13, HIGH);</code> — pone la salida a un nivel alto.</li>
+                  <li><code>delay(2000);</code> — espera 2000 milisegundos, es decir, 2 segundos.</li>
+                  <li><code>digitalWrite(13, LOW);</code> — pone la salida del LED a un nivel bajo.</li>
+                  <li><code>delay(2000);</code> — vuelve a esperar 2 segundos.</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+        </ol>
       </div>
     </section>
+
+    <!-- ============ KIT 02 ============ -->
+    <!-- Mismo patrón que el Kit 01: una sección por kit y una fila por
+         práctica. Las imágenes de los apuntes van incrustadas en su
+         posición original; las que faltan (esquema y cableado de la
+         práctica 06, carpeta perdida) se completarán con las fotos que
+         aporte el usuario. -->
+    <section class="section" id="arduino-kit-02">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Kit 02</p>
+          <h2>Primeros componentes</h2>
+        </header>
+
+        <ol class="practices">
+          <!-- Práctica 01: Conexión de pines LED. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">01</span>
+                <span class="practice__title">Conexión de pines LED</span>
+                <span class="practice__chip">RESISTENCIAS</span>
+              </summary>
+              <div class="docs">
+                <p>En esta práctica se conectan LED a los pines de la
+                placa para comprender mejor su funcionamiento y
+                lógica.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Identificar la polaridad de los LED.</li>
+                  <li>Comprender el funcionamiento de las resistencias en
+                  los circuitos.</li>
+                  <li>Montar un circuito sencillo en la placa de
+                  pruebas.</li>
+                  <li>Poder explicar el brillo del LED al cambiar el
+                  valor de la resistencia.</li>
+                  <li>Comprender por qué se puede poner una resistencia
+                  antes o después de un LED si ambos se encuentran
+                  conectados en serie.</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>LED rojo 5 mm</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Resistencia de 220 Ω</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Resistencia de 1 kΩ</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Resistencia de 10 kΩ</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Cables puente macho-macho</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa de pruebas</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+
+                <h5>1. Polaridad del LED</h5>
+                <p>Los LED tienen dos terminales:</p>
+                <ul>
+                  <li><strong>Ánodo (+)</strong>: normalmente es la pata
+                  más larga.</li>
+                  <li><strong>Cátodo (-)</strong>: normalmente es la pata
+                  más corta; el borde plano de la carcasa ayuda a
+                  identificar este lado.</li>
+                </ul>
+
+                <h5>2. Función de la resistencia</h5>
+                <p>Las resistencias limitan la potencia que circula por
+                el LED en este caso. SI se conecta el LED directamente a
+                los 5 V sin una limitación adecuada podríamos
+                dañarlo.</p>
+
+                <p>Comparación de valores</p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Resistencia</th>
+                      <th>Brillo esperado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>220 Ω</td>
+                      <td>Bastante brillante</td>
+                    </tr>
+                    <tr>
+                      <td>1 kΩ (1.000 Ω)</td>
+                      <td>Más tenue</td>
+                    </tr>
+                    <tr>
+                      <td>10 kΩ (10.000 Ω)</td>
+                      <td>Apenas visible</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout">
+                  <p>¿Por qué?</p>
+                  <p>Al mantener el resto del circuito igual,
+                  <strong>la resistencia mayor permite que circule menos
+                  corriente, y eso normalmente reduce el brillo del
+                  LED</strong>.</p>
+                </div>
+
+                <p>Como ampliación teórica, si suponemos una alimentación
+                de 5 V y una caída de tensión de 2 V en el LED, se puede
+                estimar la corriente mediante la ley de Ohm:</p>
+                <figure>
+                  <img src="img/arduino/practica-02-1-ley-ohm.png" alt="Fórmula de la ley de Ohm aplicada al circuito del LED.">
+                </figure>
+
+                <p>Para una resistencia de 220 Ω</p>
+                <figure>
+                  <img src="img/arduino/practica-02-1-conversion-220.png" alt="Cálculo de la corriente con una resistencia de 220 Ω.">
+                </figure>
+
+                <div class="callout">
+                  <p>Esto es una estimación, no una medida: la caída de
+                  tensión real del LED y las condiciones del circuito
+                  pueden variar.</p>
+                </div>
+
+                <h4>Montaje</h4>
+
+                <h5>Paso 1. Identificar los componentes de la protoboard</h5>
+                <figure class="gallery">
+                  <img src="img/arduino/practica-02-1-protoboard-1.jpg" alt="Vista de la protoboard utilizada en la práctica.">
+                  <img src="img/arduino/practica-02-1-protoboard-2.jpg" alt="Detalle de las filas de la protoboard a los lados del canal central.">
+                  <img src="img/arduino/practica-02-1-protoboard-3.jpg" alt="Los raíles laterales de la protoboard, para distribuir la alimentación.">
+                  <figcaption>La protoboard de la práctica: filas conectadas, canal central y raíles de alimentación.</figcaption>
+                </figure>
+
+                <p>En las protoboard convencionales:</p>
+                <ul>
+                  <li>Los cinco orificios de una misma fila enumerada, a
+                  los lados del canal central suelen estar conectados
+                  eléctricamente.</li>
+                  <li>El canal central separa los dos lados.</li>
+                  <li>Los raíles laterales sirven para distribuir la
+                  alimentación.</li>
+                </ul>
+
+                <h5>Paso 2. Colocar el LED</h5>
+                <ol>
+                  <li>Identificamos el <strong>Ánodo (+)</strong>, la pata
+                  más larga.</li>
+                  <li>Identificamos el <strong>Cátodo (-)</strong>, la
+                  pata más corta.</li>
+                  <li>Insertamos las dos patas en filas eléctricamente
+                  separadas para evitar que queden conectadas
+                  directamente entre sí.</li>
+                </ol>
+
+                <h5>Paso 3. Realizar las conexiones</h5>
+                <p><strong>5 V → resistencia → ánodo del LED → cátodo del
+                LED → GND</strong></p>
+                <p>Para montarlo en la protoboard:</p>
+                <ol>
+                  <li>Conectamos un cable macho-macho desde el pin de 5 V
+                  de la Mega 2560 hasta una fila libre de la
+                  protoboard.</li>
+                  <li>Insertamos la resistencia de 220 Ω de modo que
+                  uno de sus terminales quede conectado a esa fila de 5 V
+                  y el otro a una fila diferente.</li>
+                  <li>Conectamos el ánodo del LED en la fila donde
+                  termina la resistencia.</li>
+                  <li>Conectamos el cátodo del LED a la otra fila.</li>
+                  <li>Utilizamos el segundo cable macho-macho para
+                  conectarlo a esa última fila al PIN GND de la Mega
+                  2560.</li>
+                </ol>
+
+                <div class="callout callout--warn">
+                  <p>Las patas del LED deben quedar conectadas en serie
+                  con la resistencia. NO conectes el LED directamente
+                  entre 5 V y el GND sin una resistencia.</p>
+                </div>
+                <figure>
+                  <img src="img/arduino/practica-02-1-montaje-220.jpg" alt="Montaje con la resistencia de 220 Ω: brillo alto.">
+                </figure>
+
+                <h4>Resultado</h4>
+
+                <h5>Prueba con 1 kΩ</h5>
+                <p>Se cambia la resistencia por una de 1 kΩ. Cuanto menor
+                es la resistencia, más corriente deja pasar y más brilla el
+                LED; en esta prueba se aprecia ese cambio en la intensidad
+                lumínica.</p>
+                <figure>
+                  <img src="img/arduino/practica-02-1-montaje-1k.jpg" alt="Montaje con la resistencia de 1 kΩ: brillo menor.">
+                </figure>
+
+                <h5>Prueba con 10 kΩ</h5>
+                <p>En este caso la intensidad lumínica del LED es mucho
+                menor que la de las imágenes anteriores.</p>
+                <figure>
+                  <img src="img/arduino/practica-02-1-montaje-10k.jpg" alt="Montaje con la resistencia de 10 kΩ: brillo apenas visible.">
+                </figure>
+
+                <h5>Comprobación de resultados</h5>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Resistencia</th>
+                      <th>Brillo esperado</th>
+                      <th>Brillo observado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>220 Ω</td>
+                      <td>Alto</td>
+                      <td>Alto</td>
+                    </tr>
+                    <tr>
+                      <td>1 kΩ</td>
+                      <td>Inferior</td>
+                      <td>Poca diferencia pero menor</td>
+                    </tr>
+                    <tr>
+                      <td>10 kΩ</td>
+                      <td>Muy bajo</td>
+                      <td>Muy bajo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </li>
+
+          <!-- Práctica 02: LED RGB. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">02</span>
+                <span class="practice__title">LED RGB</span>
+                <span class="practice__chip">RGB</span>
+              </summary>
+              <div class="docs">
+                <p>Los LED RGB <strong>suelen venir en dos
+                versiones:</strong> cátodo común o ánodo común.</p>
+                <p><strong>Ánodo común:</strong> utiliza de 3.3 a 5 V en
+                el pin común.</p>
+                <p><strong>Cátodo común:</strong> se conecta a
+                tierra.</p>
+                <p>El LED utilizado en esta práctica es de cátodo común.
+                El pin común (cátodo) se conecta directamente a tierra
+                (GND) del circuito, y los otros pines corresponden a los
+                colores rojo, verde y azul.</p>
+                <p>Como con cualquier LED, necesitamos conectarle algunas
+                resistencias (3 en total) para limitar la corriente que
+                consume.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Cómo funciona un LED RGB.</li>
+                  <li>Qué diferencias hay entre un ánodo común y un
+                  cátodo común.</li>
+                  <li>Por qué necesitamos tres resistencias.</li>
+                  <li>Cómo utilizar las salidas PWM de Arduino para
+                  controlar el brillo.</li>
+                  <li>Cómo cambiar gradualmente de un color a otro
+                  mediante código.</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Protoboard de 830 puntos</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>LED RGB</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Resistencias de 220 Ω</td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>Cables puente macho-macho</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+                <p>Un LED RGB tiene tres LED independientes dentro de un
+                mismo encapsulado:</p>
+                <ul>
+                  <li>R (Red): rojo.</li>
+                  <li>G (Green): verde.</li>
+                  <li>B (Blue): azul.</li>
+                </ul>
+                <p>Controlando el brillo por cada canal podemos obtener
+                otros colores:</p>
+                <ul>
+                  <li><strong>Rojo</strong><br>
+                  R = 255, G = 0, B = 0</li>
+                  <li><strong>Verde</strong><br>
+                  R = 0, G = 255, B = 0</li>
+                  <li><strong>Azul</strong><br>
+                  R = 0, G = 0, B = 255</li>
+                  <li><strong>Blanco aproximado</strong><br>
+                  R = 255, G = 255, B = 255</li>
+                </ul>
+                <p>Los valores entre 0 y 255 representan el nivel de
+                control de cada canal en analogWrite(): 0 significa
+                apagado y 255 corresponde al nivel máximo de salida
+                <strong>PWM</strong> en la placa.</p>
+
+                <div class="callout">
+                  <p><strong>¿Qué es PWM?</strong> PWM (Pulse Width
+                  Modulation, modulación por ancho de pulso) es una
+                  técnica que alterna una salida entre encendida y
+                  apagada rápidamente. Cambiando la proporción de tiempo
+                  que permanece encendida, controlamos el brillo aparente
+                  del LED.</p>
+                  <p>Por ejemplo, un valor PWM de <code>64</code> produce
+                  un brillo menor que <code>200</code>, aunque el
+                  comportamiento visual no tiene por qué ser proporcional
+                  de forma exacta.</p>
+                </div>
+                <figure>
+                  <img src="img/arduino/practica-02-2-teoria-pwm.png" alt="Diagrama de una señal PWM.">
+                </figure>
+
+                <ul>
+                  <li>Aproximadamente cada <strong>1/500</strong> de
+                  segundo, la salida PWM genera un pulso. La duración de
+                  este pulso se controla mediante la función
+                  <code>analogWrite()</code>. Así, <code>analogWrite(0)</code>
+                  no genera ningún pulso, mientras que
+                  <code>analogWrite(255)</code> mantiene la salida activa
+                  siempre.</li>
+                  <li>Si en <code>analogWrite()</code> especificamos un
+                  valor entre 0 y 255, generamos un pulso; por ejemplo, si
+                  está activo solo el <strong>5%</strong> del tiempo, el
+                  dispositivo recibirá el 5% de la potencia total.</li>
+                  <li>Sin embargo, si la salida se mantiene en 5 V
+                  durante el 90% del tiempo, la carga recibe el 90% de la
+                  potencia. No podemos ver los LED encenderse y apagarse
+                  a esa velocidad, por eso simplemente parece que cambia
+                  de color.</li>
+                </ul>
+
+                <p>Los tres terminales positivos de los LED (rojo, verde
+                y azul) se conectan a los pines de salida del 2560
+                mediante las resistencias.</p>
+                <figure>
+                  <img src="img/arduino/practica-02-2-funcion-rgb.png" alt="Esquema lógico de los tres canales del LED RGB.">
+                </figure>
+
+                <h4>Montaje</h4>
+
+                <h5>Esquema de conexiones</h5>
+                <figure class="gallery">
+                  <img src="img/arduino/practica-02-2-esquema.png" alt="Esquema de conexiones del LED RGB.">
+                  <img src="img/arduino/practica-02-2-catodo-comun.png" alt="LED RGB de cátodo común.">
+                  <figcaption>Esquema de conexiones y LED RGB de cátodo común.</figcaption>
+                </figure>
+
+                <h5>Diagrama de cableado</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-2-cableado.png" alt="Diagrama de cableado del LED RGB.">
+                </figure>
+
+                <h4>Código</h4>
+                <pre><code>//www.elegoo.com
+//2016.12.8
+
+// define pins
+#define BLUE 3
+#define GREEN 5
+#define RED 6
+
+void setup()
+{
+  pinMode(RED, OUTPUT);
+  pinMode(GREEN, OUTPUT);
+  pinMode(BLUE, OUTPUT);
+  digitalWrite(RED, HIGH);
+  digitalWrite(GREEN, LOW);
+  digitalWrite(BLUE, LOW);
+}
+
+// define variables
+int redValue;
+int greenValue;
+int blueValue;
+
+// main loop
+void loop()
+{
+#define delayTime 10
+
+  redValue = 255;
+  greenValue = 0;
+  blueValue = 0;
+
+  for (int i = 0; i &lt; 255; i += 1) // fades out red bring green full when i=255
+  {
+    redValue -= 1;
+    greenValue += 1;
+    analogWrite(RED, redValue);
+    analogWrite(GREEN, greenValue);
+    delay(delayTime);
+  }
+
+  redValue = 0;
+  greenValue = 255;
+  blueValue = 0;
+
+  for (int i = 0; i &lt; 255; i += 1) // fades out green bring blue full when i=255
+  {
+    greenValue -= 1;
+    blueValue += 1;
+    analogWrite(GREEN, greenValue);
+    analogWrite(BLUE, blueValue);
+    delay(delayTime);
+  }
+
+  redValue = 0;
+  greenValue = 0;
+  blueValue = 255;
+
+  for (int i = 0; i &lt; 255; i += 1) // fades out blue bring red full when i=255
+  {
+    blueValue -= 1;
+    redValue += 1;
+    analogWrite(BLUE, blueValue);
+    analogWrite(RED, redValue);
+    delay(delayTime);
+  }
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+                <p>La sintaxis de <code>#define</code> es
+                <code>#define constantName value</code>:</p>
+                <p>Es un componente de C++ muy útil que permite dar un
+                nombre a un valor constante antes de compilar el
+                programa. Las constantes definidas en Arduino no
+                ocupan espacio de memoria en el chip. Se remplazarán las
+                referencias de las constantes a medida que se compila el
+                código.</p>
+
+                <h5>Parámetros</h5>
+                <p><strong>constantName:</strong> el nombre de la macro a
+                definir, <strong>value:</strong> es el valor que se
+                asignará a la macro.</p>
+
+                <div class="callout callout--warn">
+                  <p>No hay punto y coma después de la instrucción
+                  #define. Si se incluye uno, el compilador mostrará
+                  errores críticos más adelante.</p>
+                  <p><code>#define ledPin3;</code> // esto es un error</p>
+                  <p><code>#define ledPin = 3</code> // esto es otro
+                  error</p>
+                </div>
+
+                <p>El siguiente paso es la función <code>setup()</code>,
+                que se ejecuta solo una vez después de que el Arduino se
+                haya reiniciado. En ella definimos los tres pines del LED
+                como salidas.</p>
+                <pre><code>void setup()
+{
+pinMode(RED, OUTPUT);
+pinMode(GREEN, OUTPUT);
+pinMode(BLUE, OUTPUT);
+digitalWrite(RED, HIGH);
+digitalWrite(GREEN, LOW);
+digitalWrite(BLUE, LOW);
+}
+                </code></pre>
+                <ul>
+                  <li><strong>pinMode(pin, mode)</strong>: Se encarga de
+                  configurar el pin especificado para que funcione como
+                  una entrada o salida.<br>
+                  A partir de Arduino 1.0.1 es posible habilitar las
+                  resistencias pull-up internas con el modo INPUT_PULLUP.
+                  El modo INPUT desactiva explícitamente las resistencias
+                  pull-up internas.</li>
+                  <li><strong>Parámetros:</strong><br>
+                  <em>pin</em> es el número de pin de 2560 que se desea
+                  configurar.<br>
+                  <em>mode</em> (INPUT, OUTPUT o INPUT_PULLUP).</li>
+                </ul>
+                <pre><code>// definir variables
+int redValue;
+int greenValue;
+int blueValue;
+                </code></pre>
+                <ul>
+                  <li><strong>int:</strong> es el tipo de dato que se le
+                  asigna. Los enteros son el tipo de dato principal de
+                  almacenamiento de números.<br>
+                  En la placa 2560 (y otras placas basadas en ATmega), el
+                  entero almacena un valor total de 16 bits (2 bytes). El
+                  rango va de -32768 a 32767 (valor mínimo de -2¹⁵ y
+                  valor máximo de 2¹⁵-1). En otras placas (Arduino Due y
+                  SAMD, como MKR 1000 y Zero), el entero almacena un valor
+                  de 32 bits (4 bytes).</li>
+                </ul>
+                <pre><code>int var=val
+                </code></pre>
+
+                <h5>Parámetros</h5>
+                <ul>
+                  <li><strong>var:</strong> nombre de la variable.</li>
+                  <li><strong>val:</strong> valor asignado a la
+                  variable.</li>
+                </ul>
+
+                <h5>Operadores compuestos</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-2-operadores.png" alt="Sintaxis de los operadores compuestos.">
+                </figure>
+
+                <h5>Parámetros</h5>
+                <ul>
+                  <li><strong>x:</strong> es la variable, los tipos de
+                  datos permitidos: int, float, double, byte, short,
+                  long.</li>
+                  <li><strong>y:</strong> es la variable o constante, los
+                  tipos de datos permitidos, int, float, double, byte,
+                  short, long.</li>
+                </ul>
+
+                <h4>Resultado</h4>
+                <figure class="gallery">
+                  <img src="img/arduino/practica-02-2-resultado-1.jpg" alt="Resultado: el LED RGB en rosa (mezcla de rojo y azul).">
+                  <img src="img/arduino/practica-02-2-resultado-2.jpg" alt="Resultado: el LED RGB en azul.">
+                  <img src="img/arduino/practica-02-2-resultado-3.jpg" alt="Resultado: el LED RGB en verde.">
+                  <figcaption>Resultado: la mezcla de colores con PWM (rosa, azul y verde).</figcaption>
+                </figure>
+              </div>
+            </details>
+          </li>
+
+          <!-- Práctica 03: Entrada digital. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">03</span>
+                <span class="practice__title">Entrada digital</span>
+                <span class="practice__chip">PULSADORES</span>
+              </summary>
+              <div class="docs">
+                <p>En este proyecto aprenderemos a usar pulsadores
+                digitales para encender y apagar un LED. Cuando se pulse
+                el botón, el LED se encenderá; cuando se pulse el otro,
+                se apagará.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Leer una entrada digital con
+                  <code>digitalRead()</code>.</li>
+                  <li>Configurar pines como entradas con pull-up interna
+                  (<code>INPUT_PULLUP</code>).</li>
+                  <li>Comprender por qué la lectura del botón está
+                  invertida (pulsado = LOW).</li>
+                  <li>Controlar el flujo del programa con
+                  <code>if()</code> según el estado de los botones.</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Protoboard</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>LED rojo de 5 mm</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Resistencia de 220 Ω</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Interruptores pulsadores</td>
+                    </tr>
+                    <tr>
+                      <td>7</td>
+                      <td>Cables MM</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+                <p>Los interruptores son unos componentes muy sencillos.
+                Al pulsar el botón o accionar una palanca, se conectan
+                dos contactos y la corriente puede fluir a través de
+                ellos. Los interruptores de esta lección tienen cuatro
+                conexiones:</p>
+                <figure>
+                  <img src="img/arduino/practica-02-3-interruptor.png" alt="Pines de un interruptor pulsador.">
+                </figure>
+                <p>Realmente solo hay dos conexiones eléctricas: los
+                pines B y C están conectados entre sí, y los pines A y D
+                también.</p>
+
+                <h4>Montaje</h4>
+
+                <h5>Esquema de conexiones</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-3-esquema.png" alt="Esquema de conexión de los pulsadores y el LED.">
+                </figure>
+
+                <h5>Diagrama de cableado</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-3-cableado.png" alt="Diagrama de cableado de la práctica.">
+                </figure>
+
+                <h4>Código</h4>
+                <pre><code>//www.elegoo.com
+//2016.12.08
+
+int ledPin = 5;
+int buttonApin = 9;
+int buttonBpin = 8;
+
+void setup()
+{
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonApin, INPUT_PULLUP);
+  pinMode(buttonBpin, INPUT_PULLUP);
+}
+
+void loop()
+{
+  if (digitalRead(buttonApin) == LOW)
+  {
+    digitalWrite(ledPin, HIGH);
+  }
+  if (digitalRead(buttonBpin) == LOW)
+  {
+    digitalWrite(ledPin, LOW);
+  }
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+
+                <h5>1. Declaración de variables</h5>
+                <pre><code>int ledPin = 5;
+int buttonApin = 9;
+int buttonBpin = 8;
+                </code></pre>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Valor</th>
+                      <th>Función</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>ledPin</td>
+                      <td>5</td>
+                      <td>Pin digital donde se conecta el LED</td>
+                    </tr>
+                    <tr>
+                      <td>buttonApin</td>
+                      <td>9</td>
+                      <td>Pin digital donde se conecta el botón A</td>
+                    </tr>
+                    <tr>
+                      <td>buttonBpin</td>
+                      <td>8</td>
+                      <td>Pin digital donde se conecta el botón B</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout">
+                  <p>¿Por qué utilizamos estas variables?</p>
+                  <p>De este modo podemos modificar las conexiones sin
+                  tener que ponernos a buscar y cambiar los números
+                  dentro del programa.</p>
+                </div>
+
+                <p>Por ejemplo, si queremos conectar el LED al pin número
+                6, tendríamos que cambiar a:</p>
+                <pre><code>int ledPin = 6;
+                </code></pre>
+
+                <h5>2. Función setup()</h5>
+                <pre><code>void setup()
+{
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonApin, INPUT_PULLUP);
+  pinMode(buttonBpin, INPUT_PULLUP);
+}
+                </code></pre>
+                <p>La función <strong><em>setup()</em></strong> se
+                ejecuta solo una vez cuando Arduino se inicia o se
+                reinicia. Se encarga de configurar los pines que se van a
+                utilizar.</p>
+
+                <h5>Primera instrucción</h5>
+                <pre><code>pinMode(ledPin, OUTPUT);
+                </code></pre>
+                <p>Esta primera instrucción configura el pin nº 5 como
+                salida (<strong>OUTPUT</strong>). Esto permite enviar una
+                señal eléctrica desde ese pin. En este caso, utilizaremos
+                esa salida para controlar el LED.</p>
+                <p>Hay dos estados principales:</p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Instrucción</th>
+                      <th>Resultado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>digitalWrite(ledPin, HIGH);</td>
+                      <td>Enciende el LED</td>
+                    </tr>
+                    <tr>
+                      <td>digitalWrite(ledPin, LOW);</td>
+                      <td>Apaga el LED</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h5>Segunda y tercera instrucción</h5>
+                <pre><code>pinMode(buttonApin, INPUT_PULLUP);
+pinMode(buttonBpin, INPUT_PULLUP);
+                </code></pre>
+                <ul>
+                  <li>Aquí podemos observar un concepto importante:
+                  INPUT_PULLUP.</li>
+                </ul>
+                <p>Estamos configurando los pines 8 y 9 como entradas
+                digitales con una resistencia pull-up interna
+                activa.</p>
+
+                <div class="callout">
+                  <p>¿Qué significa esto?</p>
+                  <p>Arduino necesita saber si estamos pulsando. Las
+                  entradas digitales se pueden encontrar en dos
+                  estados:</p>
+                </div>
+                <ul>
+                  <li><strong>HIGH:</strong> nivel lógico alto.</li>
+                  <li><strong>LOW:</strong> nivel lógico bajo.</li>
+                </ul>
+                <p>El problema que podemos encontrar es que una entrada
+                sin ninguna conexión eléctrica definida puede quedar
+                flotante (<em>floating input</em>). Eso significa que
+                puede interpretar valores eléctricos
+                impredecibles.</p>
+                <p>Para evitar eso, Arduino dispone de resistencias
+                pull-up internas.</p>
+                <p>Cuando utilizamos INPUT_PULLUP:</p>
+                <ul>
+                  <li>Arduino mantiene normalmente la entrada en
+                  <strong>HIGH</strong>.</li>
+                  <li>Cuando pulsamos el botón y se conecta la entrada a
+                  GND, pasa a <strong>LOW</strong>.</li>
+                </ul>
+
+                <div class="callout callout--warn">
+                  <p>Por tanto, tenemos una lógica aparentemente
+                  invertida:</p>
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado del botón</th>
+                      <th>Lectura de Arduino</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sin pulsar</td>
+                      <td>HIGH</td>
+                    </tr>
+                    <tr>
+                      <td>Pulsado</td>
+                      <td>LOW</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>Esto es especialmente importante para entender el
+                resto del programa.</p>
+
+                <h5>3. Función loop()</h5>
+                <pre><code>void loop()
+{
+  if (digitalRead(buttonApin) == LOW)
+  {
+    digitalWrite(ledPin, HIGH);
+  }
+
+  if (digitalRead(buttonBpin) == LOW)
+  {
+    digitalWrite(ledPin, LOW);
+  }
+}
+                </code></pre>
+                <p>La función <strong>loop()</strong> se ejecuta
+                continuamente mientras Arduino está encendido.</p>
+
+                <h5>Primer bloque: encender el LED</h5>
+                <pre><code>if (digitalRead(buttonApin) == LOW)
+{
+    digitalWrite(ledPin, HIGH);
+}
+                </code></pre>
+                <blockquote>
+                  <p><strong>digitalRead(buttonApin)</strong> — Esta
+                  función lee el estado lógico del pin 9.<br>
+                  Después se comprueba con: <strong>== LOW</strong></p>
+                </blockquote>
+
+                <div class="callout">
+                  <p>¿El botón A está pulsado?</p>
+                  <p>Recordamos que utilizamos
+                  <strong>INPUT_PULLUP</strong>, por lo que cuando
+                  pulsamos el botón la entrada pasa a
+                  <strong>LOW</strong>.</p>
+                </div>
+
+                <p>Si la condición se cumple, ejecutamos:</p>
+                <pre><code>digitalWrite(ledPin, HIGH);
+                </code></pre>
+                <p>Esto establece el pin nº 5 en un nivel alto y enciende
+                el LED.</p>
+
+                <h5>Segundo bloque: apagar el LED</h5>
+                <pre><code>if (digitalRead(buttonBpin) == LOW)
+{
+    digitalWrite(ledPin, LOW);
+}
+                </code></pre>
+                <p>El funcionamiento es prácticamente idéntico.</p>
+                <ol>
+                  <li>Leemos el estado del botón B.</li>
+                  <li>Comprobamos si su valor es <strong>LOW</strong>.</li>
+                  <li>Si está pulsado, ponemos el pin del LED en
+                  <strong>LOW</strong>.</li>
+                  <li>El LED se apaga.</li>
+                </ol>
+
+                <h4>Resultado</h4>
+                <figure>
+                  <video controls preload="metadata"
+                         src="video/arduino/practica-02-3-entrada-digital.mp4?v=2"></video>
+                  <figcaption>Resultado: el pulsador A enciende el LED y
+                  el pulsador B lo apaga.</figcaption>
+                </figure>
+              </div>
+            </details>
+          </li>
+
+          <!-- Práctica 04: Monitor serie. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">04</span>
+                <span class="practice__title">Monitor serie</span>
+                <span class="practice__chip">SERIE</span>
+              </summary>
+              <div class="docs">
+                <p>El monitor serie está incluido en todas las versiones
+                del IDE de Arduino. Para abrirlo, simplemente haz clic en
+                su icono.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Abrir y configurar el monitor serie del IDE de
+                  Arduino.</li>
+                  <li>Qué son los baudios y por qué deben coincidir con
+                  el código.</li>
+                  <li>Las funciones principales del puerto serie:
+                  <code>Serial.begin()</code>, <code>print()</code>,
+                  <code>println()</code>, <code>write()</code>,
+                  <code>available()</code> y <code>read()</code>.</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Cable USB</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+                <figure>
+                  <img src="img/arduino/practica-02-4-puerto.png" alt="Apertura del monitor serie en el IDE de Arduino.">
+                </figure>
+
+                <p>El monitor serie tiene opciones de configuración
+                limitadas, pero suficientes para la mayoría de las
+                necesidades de comunicación serie. La primera opción que
+                puedes modificar es la velocidad de transmisión
+                (<strong>baudios</strong>). Haz clic en el menú
+                desplegable de velocidad de transmisión para seleccionar
+                la velocidad correcta (115200 baudios, la misma que usa
+                el sketch).</p>
+                <figure>
+                  <img src="img/arduino/practica-02-4-baudios.png" alt="Selector de velocidad en baudios del monitor serie.">
+                </figure>
+
+                <h4>Código</h4>
+                <pre><code>void setup() {
+// 1. Inicializar el puerto serie con una velocidad de transmisión de 115200
+Serial.begin(115200);
+// Esperar a que el puerto serie se conecte (necesario para algunas placas)
+while (!Serial);
+// 2. Enviar mensaje de bienvenida
+Serial.println(" Programa serial simple MEGA 2560 ");
+Serial.println(" Comandos:");
+Serial.println(" on - Encender LED");
+Serial.println(" off - Apagar LED");
+Serial.println(" status - Comprobar estado del LED");
+Serial.println("====================================");
+}
+void loop()
+{
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+
+                <h5>1. Inicialización en serie (obligatoria)</h5>
+                <pre><code>Serial.begin(baudRate, [config]);
+                </code></pre>
+                <p>Explicación de los parámetros:</p>
+                <ul>
+                  <li>baudRate: Velocidad de transmisión (valores
+                  habituales: 9600 o 115200; debe coincidir con el monitor
+                  serie; en este sketch se usa 115200);</li>
+                  <li>[config] (Opcional): Formato de datos en serie,
+                  predeterminado SERIAL_8N1 (8 bits de datos + 1 bit de
+                  parada + sin bit de paridad), no se necesita ninguna
+                  modificación;</li>
+                  <li>rxPin/txPin (Opcional): pines serie personalizados;
+                  no se usan en este sketch. El Mega 2560 tiene varios
+                  puertos serie por hardware y el principal (Serial)
+                  corresponde a los pines 0 (RX) y 1 (TX), que se usan
+                  directamente sin personalización.</li>
+                  <li>Ejemplo (ya utilizado en tu código).</li>
+                </ul>
+                <pre><code>Serial.begin(115200); // Inicializa el puerto serie con una velocidad de transmisión de 115200 baudios
+                </code></pre>
+
+                <h5>2. Funciones de transmisión de datos</h5>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Función</th>
+                      <th>Descripción</th>
+                      <th>Ejemplo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Serial.print(data)</td>
+                      <td>Transmitir datos (sin salto de línea
+                      automático; admite cadenas de texto y
+                      números)</td>
+                      <td>Serial.print(“Measured Capacitance:”);</td>
+                    </tr>
+                    <tr>
+                      <td>Serial.println(data)</td>
+                      <td>Transmitir datos con salto de línea
+                      automático</td>
+                      <td>Serial.println(“100.2nF”);</td>
+                    </tr>
+                    <tr>
+                      <td>Serial.write(byte)</td>
+                      <td>Transmitir datos binarios (para datos brutos
+                      del sensor)</td>
+                      <td>Serial.write(0x55); (Transmitir hexadecimal
+                      55)</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h5>3. Funciones de recepción de datos</h5>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Función</th>
+                      <th>Descripción</th>
+                      <th>Ejemplo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Serial.available()</td>
+                      <td>Devuelve el número de bytes pendientes en el
+                      búfer serie (para determinar si existen
+                      datos)</td>
+                      <td>if(Serial.available() &gt; 0){...}</td>
+                    </tr>
+                    <tr>
+                      <td>Serial.read()</td>
+                      <td>Lee 1 byte de datos (devuelve un entero; -1 si
+                      no hay datos)</td>
+                      <td>int data = Serial.read();</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </li>
+
+          <!-- Práctica 05: Zumbador pasivo. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">05</span>
+                <span class="practice__title">Zumbador pasivo</span>
+                <span class="practice__chip">ZUMBADOR</span>
+              </summary>
+              <div class="docs">
+                <p>El objetivo de este ejercicio es generar ocho sonidos
+                diferentes, cada uno con una duración de 0,5 segundos:
+                desde Do alto (523 Hz), Re (587 Hz), Mi (659 Hz), Fa
+                (698 Hz), Sol (784 Hz), La (880 Hz) y Si (988 Hz) hasta
+                Do agudo (1047 Hz).</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Generar tonos en un zumbador pasivo con
+                  <code>tone()</code>.</li>
+                  <li>La diferencia entre zumbador pasivo y activo (y por
+                  qué aquí no vale <code>analogWrite()</code>).</li>
+                  <li>Qué es la librería <code>pitches.h</code> y cómo
+                  define las notas.</li>
+                  <li>Declarar y recorrer un array en C++ (y por qué hay
+                  que respetar sus límites).</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Zumbador pasivo</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Cables FM (DuPont hembra a macho)</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Cómo funciona</h4>
+
+                <h5>Zumbador pasivo</h5>
+                <p>El principio de funcionamiento de un zumbador pasivo
+                consiste en utilizar la modulación por ancho de pulsos
+                (<strong>PWM</strong>) para generar el audio y hacer
+                vibraciones en el aire. Si modificamos adecuadamente la
+                vibración podemos generar diferentes sonidos. Con este
+                zumbador se puede producir una canción.</p>
+
+                <div class="callout callout--warn">
+                  <p>Debemos tener cuidado de no usar la función
+                  <strong>analogWrite()</strong> para generar un pulso
+                  para el zumbador pasivo, porque la frecuencia del pulso
+                  que genera <strong>analogWrite() es fija (500 Hz)</strong>
+                  y no se podría cambiar el tono.</p>
+                </div>
+                <figure>
+                  <img src="img/arduino/practica-02-5-zumbador.png" alt="Zumbador pasivo.">
+                </figure>
+
+                <h4>Montaje</h4>
+
+                <h5>Esquema de conexiones</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-5-esquema.png" alt="Esquema de conexiones del zumbador.">
+                </figure>
+
+                <h5>Diagrama de cableado</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-5-cableado.png" alt="Diagrama de cableado del zumbador.">
+                </figure>
+
+                <h4>Código</h4>
+                <p>Antes de ejecutar esto, asegúrate de tener la
+                biblioteca “pitches”. De lo contrario, el código no
+                funcionará.</p>
+                <pre><code>//www.elegoo.com
+//2025.11.25
+
+#include "pitches.h"
+
+// notes in the melody:
+int melody[] = {
+  NOTE_C5, NOTE_D5, NOTE_E5, NOTE_F5, NOTE_G5, NOTE_A5, NOTE_B5, NOTE_C6};
+int duration = 500;  // 500 miliseconds
+
+void setup() {
+
+}
+
+void loop() {
+  for (int thisNote = 0; thisNote &lt; 8; thisNote++) {
+    // pin8 output the voice, every scale is 0.5 sencond
+    tone(8, melody[thisNote], duration);
+
+    // Output the voice after several minutes
+    delay(1000);
+  }
+
+  // restart after two seconds
+  delay(2000);
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+                <ul>
+                  <li><strong><em>#include “pitches.h”</em></strong> es
+                  una directiva de inclusión de archivos de cabecera en
+                  Arduino (C/C++). Su función es “copiar y pegar” el
+                  contenido del archivo de cabecera personalizado llamado
+                  pitches.h en el código.<br>
+                  pitches.h es un archivo de cabecera personalizado
+                  dedicado a controlar los <strong>zumbadores/altavoces
+                  </strong> para producir música en la
+                  programación de Arduino. Su contenido principal utiliza
+                  la directiva de definición de macro
+                  <strong>#define</strong> para vincular valores de
+                  frecuencia de audio (<strong>unidad:Hertz/Hz</strong>)
+                  a notas musicales de diferentes tonos.
+                  <ul>
+                    <li><strong>Estructura básica:</strong> Prefijo
+                    NOTE_, seguido del nombre de la nota (por ejemplo:
+                    C, D, E) y el número de octava (por ejemplo: 4 para
+                    la octava media, 5 para la octava alta), con la
+                    frecuencia de vibración física de la nota después
+                    del signo igual.</li>
+                    <li><strong>Contenido típico:</strong> Incluye
+                    definiciones de notas de uso común desde el tono más
+                    grave al más agudo (por ejemplo: Do4 medio = 264Hz,
+                    Re4 medio = 294Hz, Mi4 medio = 330Hz), cubriendo
+                    notas básicas como Do, Re, Mi, Fa, Sol, La, Si en
+                    notación musical numerada.</li>
+                    <li><strong>Función principal:</strong> Elimina la
+                    necesidad de que los desarrolladores memoricen los
+                    valores de frecuencia específicos de cada nota; al
+                    llamar directamente a nombres de macros semánticas
+                    como NOTE_C4 o NOTE_A4, el zumbador emite el tono
+                    correspondiente.</li>
+                  </ul>
+                </li>
+                </ul>
+                <pre><code>int melodía[] = {NOTA_C5, NOTA_D5, NOTA_E5, NOTA_F5, NOTA_G5, NOTA_A5, NOTA_B5, NOTA_C6};
+                </code></pre>
+
+                <h5>Tipos de datos: Array</h5>
+                <p>Un array es una colección de variables a las que se
+                accede mediante un índice. Los arrays en C++, el lenguaje
+                en el que se escriben los sketches de Arduino, pueden
+                ser complejos.</p>
+                <p><strong>Creación de un array:</strong> Todos los
+                métodos que se escriben a continuación son formas válidas
+                de crear (declarar) un array.</p>
+                <pre><code>int mypins[6];
+int mypins[]={2,3,4,5,6};
+char mywords[6]="hola";
+                </code></pre>
+                <p>Puedes declarar un array sin inicializarlo, como en
+                <strong>mypins[6]</strong>. En
+                <strong>mypins[]={2,3,4,5,6}</strong> declaramos un
+                array sin especificar explícitamente su tamaño. El
+                compilador cuenta los elementos y crea un array del
+                tamaño adecuado.</p>
+
+                <h5>Acceso a un array</h5>
+                <p>Los arrays se indexan desde 0, es decir, el primer
+                elemento del array está en el índice 0, por lo
+                tanto:</p>
+                <pre><code>mySensVals[0] == 2, mySensVals[1] == 4 // y así sucesivamente
+                </code></pre>
+                <p>También significa que en un array con diez elementos,
+                el índice nueve es el último elemento. Por ejemplo:</p>
+                <pre><code>int myArray[10]={9,3,2,4,3,2,7,8,9,11};
+//myArray[9] contiene 11
+//myArray[10] no es válido y contiene información aleatoria (otra dirección de memoria)
+                </code></pre>
+
+                <div class="callout callout--warn">
+                  <p>Por eso hay que tener cuidado al acceder a los
+                  arrays. Acceder más allá del final de un array (usando
+                  un índice mayor que el tamaño declarado menos uno)
+                  implica leer de memoria que se está utilizando para
+                  otros fines. Leer las ubicaciones probablemente no
+                  tendrá ningún efecto, salvo generar datos
+                  inválidos.</p>
+                  <p>Escribir en ubicaciones de memoria aleatorias es
+                  definitivamente una mala idea y a menudo puede
+                  provocar resultados indeseables, como fallos del sistema
+                  o mal funcionamiento del programa. Además, este error
+                  puede ser difícil de detectar.</p>
+                </div>
+
+                <h5>Recuperar un valor de un array</h5>
+                <pre><code>tono(8,melodia[estaNota],duracion)
+                </code></pre>
+
+                <h5>E/S Avanzada: tone()</h5>
+                <p>Esto genera una onda cuadrada de la frecuencia
+                especificada (y un ciclo de trabajo del 50%) en un pin.
+                Se puede especificar una duración; de lo contrario, la
+                onda continúa hasta que se llama a
+                <strong>noTone()</strong>. El pin se puede conectar a un
+                zumbador piezoeléctrico u otro altavoz para reproducir
+                tonos.</p>
+                <p>Solo se puede generar un tono a la vez. Si ya se está
+                reproduciendo un tono en otro pin, la llamada a tone() no
+                tendrá efecto. Si el tono se está reproduciendo en el
+                mismo pin, la llamada ajustará su frecuencia.</p>
+
+                <h4>Resultado</h4>
+                <figure>
+                  <video controls preload="metadata"
+                         src="video/arduino/practica-02-5-zumbador.mp4?v=2"></video>
+                  <figcaption>Resultado: el zumbador reproduce la melodía
+                  de ocho notas.</figcaption>
+                </figure>
+              </div>
+            </details>
+          </li>
+
+          <!-- Práctica 06: Interruptor de bola de inclinación. -->
+          <li>
+            <details class="practice">
+              <summary>
+                <span class="practice__num" aria-hidden="true">06</span>
+                <span class="practice__title">Interruptor de bola de inclinación</span>
+                <span class="practice__chip">INCLINACIÓN</span>
+              </summary>
+              <div class="docs">
+                <p>En este apartado aprenderemos a utilizar un
+                interruptor de bola basculante para detectar los ángulos
+                de inclinación.</p>
+
+                <h4>Qué se aprende</h4>
+                <ul>
+                  <li>Leer un sensor digital sencillo con
+                  <code>digitalRead()</code>.</li>
+                  <li>Cómo funciona por dentro un interruptor de bola
+                  basculante.</li>
+                  <li>Encender un LED según el estado del sensor con una
+                  condición <code>if/else</code>.</li>
+                  <li>Diagnosticar fallos típicos del montaje (LED
+                  siempre encendido, funcionamiento intermitente...).</li>
+                </ul>
+
+                <h4>Material necesario</h4>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cantidad</th>
+                      <th>Componente</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Placa ELEGOO Mega 2560 R3</td>
+                    </tr>
+                    <tr>
+                      <td>1</td>
+                      <td>Interruptor de bola de inclinación</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Cables FM (hembra a macho)</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <figure>
+                  <img src="img/arduino/practica-02-6-bola.png" alt="Interruptor de bola de inclinación.">
+                </figure>
+
+                <h4>Cómo funciona</h4>
+                <p>Sensor de inclinación:</p>
+                <p>Los sensores de inclinación (interruptores de bola
+                basculantes) permiten la detección de la orientación o la
+                inclinación. Son de tamaño pequeño, económicos, de bajo
+                consumo y muy fáciles de usar. Si le damos un uso
+                adecuado son muy duraderos. Su simplicidad los hace
+                útiles en juguetes, dispositivos y electrodomésticos.
+                Otros nombres por los que se les conoce: “interruptores
+                de mercurio”, “interruptores de inclinación” o
+                “sensores de bola rodante”.</p>
+                <p>Normalmente tienen una cavidad cilíndrica (aunque no
+                siempre es así) con una masa conductora libre en su
+                interior, como puede ser una gota de
+                mercurio o una bola rodante. En un extremo de la cavidad
+                tienen dos elementos conductores (polos). Cuando el
+                sensor está orientado de manera que un extremo queda
+                hacia abajo, la masa rueda sobre los polos y los
+                cortocircuita, actuando como un interruptor.</p>
+                <p>Si bien no llegan a ser tan precisos ni flexibles como
+                un acelerómetro, los interruptores de inclinación pueden
+                detectar movimiento u orientación. Otra ventaja que
+                pueden tener es que los de mayor tamaño pueden conmutar
+                la alimentación por sí solos.</p>
+                <p>Los acelerómetros pueden generar un gran voltaje
+                digital o analógico que debe analizarse mediante unos
+                circuitos adicionales.</p>
+
+                <h5>Fundamentos de la entrada digital</h5>
+                <ul>
+                  <li>Las entradas digitales solo pueden leer dos
+                  estados: ALTO (1) o BAJO (0).</li>
+                  <li>Niveles de voltaje de entrada:
+                    <ul>
+                      <li>ALTO: Aproximadamente de 2,5V a 3,3V (nivel
+                      lógico alto).</li>
+                      <li>BAJO: Aproximadamente de 0V a 0,8V (nivel
+                      lógico bajo).</li>
+                    </ul>
+                  </li>
+                  <li>La impedancia de entrada es alta, por lo que fluye
+                  una corriente mínima hacia el pin.</li>
+                </ul>
+
+                <h5>Aplicaciones</h5>
+                <ul>
+                  <li>Sistemas sencillos de detección de inclinación.</li>
+                  <li>Activación de alarmas por cambios de
+                  inclinación.</li>
+                  <li>Proyectos sensibles al movimiento.</li>
+                  <li>Detección de nivel básico.</li>
+                  <li>Juguetes y juegos interactivos.</li>
+                  <li>Sistemas de seguridad para el hogar.</li>
+                </ul>
+
+                <h4>Montaje</h4>
+
+                <h5>Esquema de conexiones</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-6-esquema.png" alt="Esquema de conexiones del interruptor de bola de inclinación.">
+                </figure>
+
+                <h5>Diagrama de cableado</h5>
+                <figure>
+                  <img src="img/arduino/practica-02-6-cableado.png" alt="Diagrama de cableado del interruptor de bola de inclinación.">
+                </figure>
+
+                <h4>Código</h4>
+                <pre><code>//www.elegoo.com
+//2016.12.08
+
+const int ledPin = 13;
+
+void setup()
+{
+  pinMode(ledPin,OUTPUT);
+  pinMode(2,INPUT);
+
+}
+
+void loop()
+{
+  int digitalVal = digitalRead(2);
+  if(HIGH == digitalVal)
+  {
+    digitalWrite(ledPin,HIGH);
+  }
+  else
+  {
+    digitalWrite(ledPin,LOW);
+  }
+}
+                </code></pre>
+
+                <h4>Explicación del código</h4>
+
+                <h5>Configuración de hardware</h5>
+                <ul>
+                  <li>const int ledPin = 13;</li>
+                </ul>
+                <p>Esto define el pin 13, donde está conectado el
+                LED.</p>
+                <pre><code>void setup ()
+{
+pinMode(ledPin, OUTPUT);
+pinMode(2, INPUT);
+}
+                </code></pre>
+                <p><strong>Función setup():</strong> esto inicia el
+                sistema y configura los pines GPIO.</p>
+                <ul>
+                  <li>pinMode(ledPin, OUTPUT): Configura el pin del LED
+                  en modo de salida.</li>
+                  <li>pinMode(2, INPUT): Configura el pin nº 2 como una
+                  entrada digital (sensor de inclinación).</li>
+                </ul>
+                <pre><code>void loop()
+{
+int digitalVal = digitalRead(2); //permite leer el pin 2
+if(HIGH == digitalVal)
+{
+digitalWrite(ledPin,HIGH); //enciende el LED
+}
+else
+{
+digitalWrite(ledPin,LOW); //apaga el LED
+}
+}
+                </code></pre>
+                <p><strong>Descripción general de la función loop():</strong>
+                el bucle principal comprueba continuamente el estado del
+                sensor de inclinación y controla el LED.</p>
+
+                <h5>1. Módulo de lectura del estado del sensor de inclinación</h5>
+                <pre><code>int digitalVal = digitalRead(2); //permite leer el pin 2
+                </code></pre>
+                <ul>
+                  <li><strong>digitalRead(2)</strong>: lee el valor
+                  digital del pin 2 (sensor de inclinación).</li>
+                  <li>Almacena el resultado en la variable entera
+                  <em>digitalVal</em>.</li>
+                  <li>El estado del pin cambia cuando el sensor se
+                  inclina desde su posición normal.</li>
+                </ul>
+
+                <h5>2. Módulo de control de LED</h5>
+                <pre><code>if(HIGH == digitalVal)
+{
+digitalWrite(ledPin,HIGH); //enciende el LED
+}
+else
+{
+digitalWrite(ledPin,LOW); //apaga el LED
+}
+                </code></pre>
+                <ul>
+                  <li><strong>Lógica condicional:</strong> Comprueba el
+                  estado del sensor de inclinación y controla el LED en
+                  consecuencia.</li>
+                  <li><strong>Sensor inclinado:</strong> digitalVal es
+                  ALTO, por lo que el LED está encendido.</li>
+                  <li><strong>Sensor normal:</strong> digitalVal es
+                  BAJO, por lo que el LED está apagado.</li>
+                  <li><strong>digitalWrite(ledPin,HIGH):</strong>
+                  Enciende el LED.</li>
+                  <li><strong>digitalWrite(ledPin,LOW):</strong> Apaga
+                  el LED.</li>
+                </ul>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>Valor del pin 2</th>
+                      <th>Estado del LED</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Normal</td>
+                      <td>BAJO (0)</td>
+                      <td>Apagado</td>
+                    </tr>
+                    <tr>
+                      <td>Inclinado</td>
+                      <td>ALTO(1)</td>
+                      <td>Encendido</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Resultado</h4>
+                <figure>
+                  <video controls preload="metadata"
+                         src="video/arduino/practica-02-6-bola-inclinacion.mp4?v=2"></video>
+                  <figcaption>Resultado: al inclinar el sensor la bola
+                  cierra el contacto y el LED se enciende.</figcaption>
+                </figure>
+
+                <h4>Problemas y soluciones</h4>
+                <ul>
+                  <li><strong>LED siempre encendido:</strong> confirmamos
+                  si una sección del sensor de inclinación está conectada
+                  al pin VCC; si es así, la conectamos al pin GND.</li>
+                  <li><strong>LED siempre apagado:</strong> comprobamos
+                  que los pines estén conectados correctamente a los
+                  puertos correspondientes.</li>
+                  <li><strong>Funcionamiento intermitente:</strong>
+                  comprobamos si hay conexiones sueltas o problemas del
+                  sensor.</li>
+                </ul>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
-      <p>©2026 G10B</p>
+      <p>©2026 -- G10B</p>
     </div>
   </footer>
 
