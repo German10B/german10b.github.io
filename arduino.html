@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     </nav>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" class="page-arduino">
 
     <!-- ============ CABECERA DE LA SECCIÓN ============ -->
     <div class="page-head">
@@ -1801,6 +1801,13 @@ digitalWrite(ledPin,LOW); //apaga el LED
       <p>©2026 -- G10B</p>
     </div>
   </footer>
+
+  <!-- Fondos animados inspirados en reactbits.dev. El motor decide
+       según la página (js/bg-init.js): aquí arranca Lightning
+       (relámpagos azules, a media velocidad). -->
+  <script src="js/lightning.js?v=2" defer></script>
+  <script src="js/bg-init.js?v=8" defer></script>
+  <script src="js/reveal.js?v=1" defer></script>
 
 </body>
 </html>

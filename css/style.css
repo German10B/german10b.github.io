@@ -133,6 +133,21 @@ img, svg { display: block; max-width: 100%; }
           mask-image: radial-gradient(75% 55% at 50% 0%, #000 15%, transparent 78%);
 }
 
+/* Canvas de fondo animado (lo crea js/bg-init.js según la página:
+   Ghost Fibers en Inicio, Galaxy en Contacto). Igual que .bg: fijo,
+   detrás del contenido y sin interceptar el ratón. Como el canvas se
+   añade al final del <body>, se pinta por ENCIMA de .bg: los
+   resplandores azul y morado de la página se conservan debajo. */
+.bgfx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;                 /* igual que .bg: nunca bloquea clics */
+}
+
 /* --------------------------------------------------------------------------
    4) CABECERA Y MENÚ
    position: sticky + backdrop-filter = barra translúcida que se queda arriba.
@@ -235,6 +250,45 @@ img, svg { display: block; max-width: 100%; }
   margin-block: 1rem 1.25rem;
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   letter-spacing: -0.04em;
+}
+
+/* Título técnico interactivo (port de Tech Text de ReactBits). El motor
+   dibuja las letras en un canvas dentro del contenedor; aquí se le da
+   el alto de trabajo y se desactiva la selección de texto (las letras
+   se arrastran, no se seleccionan). touch-action deja hacer scroll en
+   móvil aunque se toque el título. */
+.tech-text {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Alto del nombre del hero: margen para el marco de selección y sus
+   etiquetas DEBAJO de las letras (con vertical:'top' las letras van
+   pegadas arriba del contenedor). */
+.tech-text--hero {
+  height: clamp(6rem, 12vw, 8rem);
+}
+
+/* Texto solo para lectores de pantalla y buscadores (patrón estándar
+   de accesibilidad). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Texto con degradado: el color va al fondo y se recorta con la forma del
@@ -629,6 +683,34 @@ a.card { text-decoration: none; }
 }
 .docs > * { margin: 0; }
 
+/* En Arduino el documento desplegado de cada práctica va sobre una placa
+   de cristal (fondo translúcido + blur, la misma receta que la cabecera
+   sticky) para que el fondo animado de rayos no afecte a la lectura.
+   El pre, las tablas y las imágenes conservan su propio marco dentro. */
+.page-arduino .docs {
+  background: rgba(16, 16, 24, 0.6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+}
+
+/* En ASIR, la presentación de la cabecera (el párrafo bajo el título
+   "Trabajos del ciclo") lleva la misma placa de cristal que las
+   prácticas de Arduino: las bandas del fondo animado no lavan el
+   texto. La placa se ciñe al contenido, como los leads con panel. */
+.page-asir .page-head .lead {
+  background: rgba(16, 16, 24, 0.6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  width: fit-content;
+  max-width: 100%;
+}
+
 /* Jerarquía del documento: h4 = apartados (1., 2.),
    h5 = subapartados (1.1, 2.1...) y h6 = pasos (1.2.1...) */
 .docs h4 { font-size: 1.2rem; letter-spacing: -0.01em; padding-top: 0.4rem; }
@@ -946,6 +1028,197 @@ a.card { text-decoration: none; }
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   BORDE DE ESTRELLAS (port de Star Border de ReactBits): una estrella
+   fugaz recorre el borde de las tarjetas de contacto dejando una estela
+   azul→morada; al pasar el ratón acelera una vuelta y al hacer clic
+   lanza un pulso doble desde el punto pulsado. El borde propio de la
+   tarjeta hace de pista estática; el canvas sobresale 48 px por lado
+   para que el halo respire. Lo activa js/star-border.js.
+   -------------------------------------------------------------------------- */
+.star-border {
+  isolation: isolate;
+}
+
+.star-border__light {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  z-index: -1;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   TARJETAS INCLINADAS 3D (port de Tilted Card de ReactBits) en los
+   trabajos de ASIR. js/tilted-card.js envuelve cada <article
+   class="work work--tilt"> en un contenedor .tilt con perspective y
+   aplica rotación con física de muelle + glare que sigue el ángulo.
+   La transición CSS de transform se quita: el motor la dirige por
+   fotograma y la transición pelearía con él. El hover de escala
+   también se retira (la escala la hace el motor al levantarse).
+   -------------------------------------------------------------------------- */
+.tilt {
+  position: relative;
+  perspective: 800px;
+}
+
+.tilt[data-active] {
+  z-index: 2;
+}
+
+/* Igualar alturas: el envoltorio .tilt es el elemento de la rejilla y
+   estira a la altura de su fila; la tarjeta de dentro la llena. Así
+   todas las tarjetas de la misma fila quedan igual de altas aunque
+   sus descripciones midan distinto. */
+.tilt > .work {
+  height: 100%;
+}
+
+.work--tilt {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.work--tilt:hover {
+  transform: none;
+}
+
+/* Paralaje sutil de la miniatura: las variables --tc-px/--tc-py las
+   escribe el motor y la imagen se desplaza en dirección contraria. */
+.work--tilt .work__media img {
+  transform: translate3d(calc(var(--tc-px, 0) * -12px), calc(var(--tc-py, 0) * -12px), 0);
+}
+
+/* Capas decorativas que el motor añade DENTRO de la tarjeta (la
+   tarjeta ya es position:relative + overflow:hidden + radius). */
+.tilted-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: radial-gradient(
+    farthest-corner circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.34)) 0%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.331)) 9%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.285)) 18%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.202)) 27%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.108)) 36%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.035)) 45%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.003)) 54%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), 0) 60%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tilted-card__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--tc-rim-color, rgba(255, 255, 255, 0.08)),
+    inset 0 1px 0 var(--tc-rim-light, rgba(255, 255, 255, 0.12));
+  pointer-events: none;
+}
+
+.tilted-card__edge {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    farthest-side circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.85)) 0%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.71)) 18%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.43)) 36%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.16)) 54%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), calc(var(--tc-glare, 0) * 0.02)) 72%,
+    rgba(var(--tc-glare-rgb, 255, 255, 255), 0) 85%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Anillo de foco para quien navega con teclado (el enlace del título
+   recibe el foco dentro de la tarjeta). */
+.tilt:focus-within .tilted-card__rim {
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   DESTELLO AL PASAR (port de Glare Hover de ReactBits) en las cajas
+   de navegación de Inicio. js/glare-hover.js crea dentro de cada
+   <a class="card card--glare"> una banda de luz que cruza la caja al
+   entrar el cursor y sale al marcharse, con su reflejo en el borde.
+   -------------------------------------------------------------------------- */
+.card--glare {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glare-hover__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: 0;
+  mix-blend-mode: var(--gh-blend, screen);
+  pointer-events: none;
+}
+
+.glare-hover__band {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--gh-glare);
+  will-change: transform;
+}
+
+.glare-hover__rim {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+.glare-hover__band--rim {
+  background: var(--gh-rim);
+}
+
+/* --------------------------------------------------------------------------
+   APARICIÓN DESDE ABAJO (js/reveal.js): los bloques de cada .wrap suben
+   y se funden al entrar en pantalla. Las clases de ocultación las
+   añade el propio script: sin JavaScript todo es visible tal cual.
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* --------------------------------------------------------------------------

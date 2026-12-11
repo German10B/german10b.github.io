@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     </nav>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" class="page-asir">
 
     <!-- ============ CABECERA DE LA SECCIÓN ============ -->
     <div class="page-head">
@@ -63,7 +63,7 @@
 
           <!-- Trabajo 1: intermodular del primer trimestre.
                La descripción es un placeholder: escribe la tuya. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-xtart.jpg?v=4" alt="Logo de XTART" width="800" height="400" loading="lazy">
             </div>
@@ -84,7 +84,7 @@
 
           <!-- Trabajo 2: Geos Corp, intermodular del segundo trimestre.
                Lleva dos memorias: la principal y la parte de base de datos. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-geos-corp.jpg?v=4" alt="Logo de la empresa ficticia Geos Corp" width="800" height="400" loading="lazy">
             </div>
@@ -108,7 +108,7 @@
           </article>
 
           <!-- Trabajo 3: Cloudium Labs, intermodular del tercer trimestre. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-cloudium-labs.jpg?v=4" alt="Logo de Cloudium Labs" width="800" height="400" loading="lazy">
             </div>
@@ -140,7 +140,7 @@
         <div class="works">
 
           <!-- Trabajo 4: Redes, configuración de acceso a internet en una LAN. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-lan-internet.jpg?v=4" alt="Diagrama de LAN con router e internet" width="800" height="400" loading="lazy">
             </div>
@@ -159,7 +159,7 @@
           </article>
 
           <!-- Trabajo 5: ISO, gestión de dispositivos. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-gestion-dispositivos.jpg?v=4" alt="Logos de Windows y Ubuntu" width="800" height="400" loading="lazy">
             </div>
@@ -178,7 +178,7 @@
           </article>
 
           <!-- Trabajo 6: Redes, revisión de segmentación. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-revision-segmentacion.jpg?v=4" alt="Topología de red segmentada" width="800" height="400" loading="lazy">
             </div>
@@ -214,7 +214,7 @@
 
           <!-- Trabajo 7: NeuTroN, intermodular del primer trimestre de 2º.
                La descripción es un placeholder: escribe la tuya. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-neutron.jpg?v=2" alt="Logo de NeuTroN: auditoría tecnológica" width="800" height="400" loading="lazy">
             </div>
@@ -242,7 +242,7 @@
 
           <!-- Trabajo 8: Calima Delivery, ampliación de Python del primer
                trimestre de 2º. La descripción es un placeholder. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-calima.jpg" alt="Título y equipo del proyecto Calima Delivery" width="800" height="400" loading="lazy">
             </div>
@@ -278,7 +278,7 @@
 
           <!-- Trabajo 9: Redes, laboratorio de VLANs. La descripción es un
                placeholder: escribe la tuya. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-laboratorio-vlan.jpg" alt="Logo del laboratorio de VLAN" width="800" height="400" loading="lazy">
             </div>
@@ -301,7 +301,7 @@
           </article>
 
           <!-- Trabajo 10: Seguridad, acceso SSH para tres clientes. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__media">
               <img src="img/asir/logo-ssh-3-clientes.jpg" alt="Logo del trabajo de SSH: escudo con llave y tres equipos" width="800" height="400" loading="lazy">
             </div>
@@ -336,6 +336,14 @@
       <p>© 2026 -- G10B</p>
     </div>
   </footer>
+
+  <!-- Fondos animados inspirados en reactbits.dev. El motor decide
+       según la página (js/bg-init.js): aquí arranca Color Bends
+       (bandas de color con la paleta de la web). -->
+  <script src="js/color-bends.js?v=2" defer></script>
+  <script src="js/tilted-card.js?v=1" defer></script>
+  <script src="js/bg-init.js?v=8" defer></script>
+  <script src="js/reveal.js?v=1" defer></script>
 
 </body>
 </html>

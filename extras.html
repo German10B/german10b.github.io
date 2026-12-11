@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#08080c">
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
         <div class="works">
 
           <!-- Certificación 1: Cisco Academy, completada. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__body">
               <p class="work__tag">Cisco Networking Academy</p>
               <h3 class="work__title">Introducción a la ciberseguridad</h3>
@@ -80,7 +80,7 @@
           </article>
 
           <!-- Certificación 2: Open University, en curso. -->
-          <article class="work">
+          <article class="work work--tilt">
             <div class="work__body">
               <p class="work__tag">Open University · OpenLearn</p>
               <h3 class="work__title">IT: device to device communication</h3>
@@ -751,6 +751,14 @@ iwconfig # Debe mostrar wlan0mon con Mode: Monitor</code></pre>
       <p>© 2026 -- G10B</p>
     </div>
   </footer>
+
+  <!-- Fondos animados inspirados en reactbits.dev. El motor decide
+       según la página (js/bg-init.js): aquí arranca Light Rays
+       (rayos de luz morados, luminosidad suavizada). -->
+  <script src="js/light-rays.js?v=1" defer></script>
+  <script src="js/tilted-card.js?v=1" defer></script>
+  <script src="js/bg-init.js?v=8" defer></script>
+  <script src="js/reveal.js?v=1" defer></script>
 
 </body>
 </html>
