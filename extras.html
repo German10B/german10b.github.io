@@ -96,6 +96,26 @@
             </div>
           </article>
 
+          <!-- Certificación 3: especialización en curso. Solo se nombra;
+               las memorias del primer curso van en el grupo siguiente. -->
+          <article class="work work--tilt">
+            <div class="work__body">
+              <p class="work__tag">Grupo UAX</p>
+              <h3 class="work__title">Especialización en Big Data e IA</h3>
+              <p class="work__desc">
+                  Especialización de dos cursos que recorre el ciclo completo
+                  del dato: ingesta y procesado por lotes y en streaming con el
+                  ecosistema de AWS (S3, Glue, Kinesis, Apache Flink, Redshift,
+                  Athena), almacenamiento y calidad del dato, y la parte de
+                  inteligencia artificial: fundamentos y ciencia de datos,
+                  preparación de los datos, machine learning y sus algoritmos,
+                  visión por computador y procesamiento del lenguaje, e IA
+                  generativa.
+              </p>
+              <p class="work__meta"><span class="pulse" aria-hidden="true"></span>En curso · 1º de 2 cursos</p>
+            </div>
+          </article>
+
         </div>
 
         <!-- Nota a pie de sección: los certificados originales no se
@@ -106,6 +126,68 @@
           adjuntan únicamente a quien los solicite, sin problema en
           compartirlos de forma privada.
         </p>
+      </div>
+    </section>
+
+    <!-- ============ ESPECIALIZACIÓN BIG DATA E IA ============ -->
+    <!-- Memorias del primer curso de la especialización. Mismo patrón que
+         ASIR: miniatura 2:1 y el enlace del título cubre toda la tarjeta. -->
+    <section class="section" id="extras-bigdata">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Extras</p>
+          <h2>Especialización Big Data e IA</h2>
+        </header>
+
+        <div class="works">
+
+          <!-- Trabajo 1: el ETL por lotes, el primero del curso. -->
+          <article class="work work--tilt">
+            <div class="work__media">
+              <img src="img/bigdata/logo-darkpools.jpg" alt="Gráfico de velas bursátiles con el rótulo DARK POOLS" width="800" height="400" loading="lazy">
+            </div>
+            <div class="work__body">
+              <p class="work__tag">1º Curso</p>
+              <h3 class="work__title">
+                <a href="bigdata/pdf/1-bigdata-glue-etl.pdf" target="_blank" rel="noopener">ETL de dark pools con AWS Glue</a>
+              </h3>
+              <p class="work__desc">
+                  Proceso ETL montado con AWS Glue Studio sobre las
+                  cotizaciones de Infosys. Se crea el bucket de S3 con sus
+                  carpetas de entrada y salida y se encadenan cuatro
+                  transformaciones (Filter, RenameFields, DropFields y
+                  SelectFields) hasta dejar un CSV limpio con los movimientos
+                  institucionales de gran volumen, los llamados «dark pools».
+              </p>
+              <p class="work__meta">Memoria · PDF · 1,3 MB</p>
+            </div>
+          </article>
+
+          <!-- Trabajo 2: el proyecto final, que parte del ETL anterior
+               y lo lleva a streaming. -->
+          <article class="work work--tilt">
+            <div class="work__media">
+              <img src="img/bigdata/logo-darkpools.jpg" alt="Gráfico de velas bursátiles con el rótulo DARK POOLS" width="800" height="400" loading="lazy">
+            </div>
+            <div class="work__body">
+              <p class="work__tag">1º Curso</p>
+              <h3 class="work__title">
+                <a href="bigdata/pdf/2-bigdata-reto-final-darkpools.pdf" target="_blank" rel="noopener">Detección de dark pools en tiempo real</a>
+              </h3>
+              <p class="work__desc">
+                  El proyecto final: la evolución del ETL anterior a streaming.
+                  Un simulador en Python emite cotizaciones y noticias a dos
+                  flujos de Kinesis; Apache Flink filtra los volúmenes que
+                  pasan del millón y cruza cada pico con el titular publicado
+                  en esa misma ventana de tiempo (windowed join); Firehose lo
+                  vuelca en S3, Glue cataloga y valida los datos, y Athena y
+                  Grafana los explotan en un cuadro de mando financiero.
+              </p>
+              <p class="work__meta">Memoria · PDF · 1,0 MB</p>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
